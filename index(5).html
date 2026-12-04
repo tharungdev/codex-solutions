@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Codex Solutions - Technology, Training and Careers">
+<title>Codex Solutions | Internship & Technology Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--navy:#0b0d19;--ink:#151a2d;--pink:#d71968;--purple:#7626d9;--muted:#68738b;--line:#e8eaf1;--soft:#f6f7fb;--green:#12864c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:#fff}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{text-decoration:none;color:inherit}.container{width:min(1160px,92%);margin:auto}
+header{height:76px;display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.nav{display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.8px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;color:white;font-weight:800}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#9299a9;font-weight:600}.navlinks{display:flex;gap:25px;align-items:center;color:#4d5870;font-weight:600;font-size:14px}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:700;background:linear-gradient(100deg,var(--pink),#a31d4d);color:#fff;box-shadow:0 9px 22px #d7196825}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.dark{background:var(--navy)}.mobile-menu{display:none}.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border:1px solid #dadce0;border-radius:12px;background:#fff;color:#1f2937;font-weight:700;margin:4px 0 6px;box-shadow:0 2px 6px #0000000d}.google-btn:hover{background:#f7f8fa}.or-line{display:flex;align-items:center;gap:10px;color:#9299a9;font-size:12px;margin:10px 0 4px}.or-line:before,.or-line:after{content:"";flex:1;height:1px;background:var(--line)}
+.hero{background:radial-gradient(circle at 80% 20%,#40143a 0,transparent 30%),linear-gradient(115deg,#0b0d19,#11172a 65%,#24102b);color:#fff;padding:86px 0 80px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}.eyebrow{display:inline-flex;padding:9px 15px;border:1px solid #e34c9a66;border-radius:30px;color:#ff8bc1;background:#d7196818;font-size:13px;font-weight:700}.hero h1{font-size:clamp(42px,5vw,68px);line-height:1.08;letter-spacing:-2.8px;margin:22px 0}.gradient{background:linear-gradient(90deg,#f48bc0,#e9347e,#b987ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#bdc5d7;line-height:1.8;font-size:17px;max-width:620px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .secondary{background:#ffffff12;color:#fff;border-color:#ffffff30}.mock-panel{border:1px solid #ffffff20;background:#11182bd9;border-radius:24px;padding:25px;box-shadow:0 25px 80px #0007}.mock-top{display:flex;justify-content:space-between;color:#aeb9cf;font-size:12px;padding-bottom:20px;border-bottom:1px solid #ffffff17}.mock-panel h3{font-size:22px;margin:24px 0 8px}.tech-pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tech-pills span{background:#fff;color:#44233c;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700}.mock-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mock-stat{padding:16px;background:#ffffff09;border:1px solid #ffffff12;border-radius:14px;color:#c7cfe0;font-size:12px}.mock-stat b{display:block;font-size:20px;color:white;margin-bottom:4px}
+section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head .kicker{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.section-head h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted);line-height:1.7}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:18px;padding:25px;background:#fff;box-shadow:0 10px 30px #17213b08}.card .ico{width:46px;height:46px;border-radius:14px;background:#fff0f6;color:var(--pink);display:grid;place-items:center;font-size:22px}.card h3{margin:17px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.soft{background:var(--soft)}.split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.split h2{font-size:40px;letter-spacing:-1.5px}.checklist{display:grid;gap:13px}.check{display:flex;gap:12px;align-items:flex-start}.check b{color:var(--green)}.internship-banner{background:linear-gradient(110deg,#171329,#301039 65%,#6b1749);border-radius:25px;padding:42px;color:white;display:flex;justify-content:space-between;align-items:center;gap:25px}.internship-banner p{color:#d6cbdc;max-width:620px;line-height:1.7}
+footer{background:#0b0d19;color:#c0c7d7;padding:48px 0 25px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footer-grid h4{color:#fff}.footer-grid p,.footer-grid a{font-size:13px;line-height:1.9;color:#aab2c5;display:block}.copyright{border-top:1px solid #ffffff18;margin-top:30px;padding-top:20px;font-size:12px;color:#8d96aa}
+.portal-wrap{min-height:100vh;background:#f5f6fa}.portal-top{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}.portal-top .container{display:flex;justify-content:space-between;align-items:center}.portal-layout{display:grid;grid-template-columns:245px 1fr;gap:22px;padding:25px 0}.sidebar{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;height:max-content;position:sticky;top:100px}.side-link{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:11px;color:#64718a;font-weight:600;font-size:14px;margin:3px 0}.side-link.active{background:linear-gradient(100deg,var(--pink),#951b4c);color:white;box-shadow:0 10px 20px #b51b5430}.side-link:hover:not(.active){background:#f5f6fa}.dashboard-main{min-width:0}.welcome{background:linear-gradient(110deg,#111629,#2b1740);border-radius:20px;padding:28px;color:white;margin-bottom:20px}.welcome p{color:#c3c9d8;margin-bottom:0}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:18px}.panel h2{margin:0 0 8px;font-size:21px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.task{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task-info{display:flex;align-items:center;gap:13px}.task-icon{width:38px;height:38px;background:#f2edff;color:var(--purple);border-radius:11px;display:grid;place-items:center}.status{font-size:11px;font-weight:800;padding:6px 10px;border-radius:20px;background:#fff2d9;color:#976000}.status.done{background:#e6f8ee;color:#12864c}.progress{height:9px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));width:0;transition:width .3s}.task-actions{display:flex;gap:8px;flex-wrap:wrap}.module-card{border:1px solid #dfe8e4;border-radius:18px;padding:20px;margin:18px 0;background:linear-gradient(180deg,#f5fff9,#fff);border-top:5px solid #17a673}.module-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#64748b;font-size:12px;font-weight:800}.module-card h3{font-size:21px;margin:14px 0 8px}.module-card ul{padding-left:22px;color:#46536a;line-height:1.65}.deliverable-chip{display:inline-block;border:1px solid #cce7f1;background:#effaff;color:#17627c;border-radius:9px;padding:7px 10px;margin:4px;font-size:12px;font-weight:800}.submit-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:14px}.submit-box input{width:100%;padding:12px;border:1px solid #d9e0e8;border-radius:10px;margin:6px 0 10px}.review-timer{font-size:12px;color:#6b7280;margin-top:8px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}.small-btn.approve{background:#e8f8ef;color:#12864c;border-color:#c6ecd5}.notice{padding:14px;border-radius:12px;background:#fff6eb;color:#87511a;font-size:13px;line-height:1.6;margin-top:15px}
+.modal-backdrop{position:fixed;inset:0;background:#080b18a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);background:#fff;border-radius:20px;padding:26px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f0f2f7;border-radius:50%;width:35px;height:35px;font-size:20px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{border:1px solid #dfe3ec;border-radius:10px;padding:12px;width:100%;outline-color:var(--pink)}.toast{position:fixed;bottom:22px;right:22px;background:#111629;color:white;padding:14px 18px;border-radius:12px;box-shadow:0 12px 30px #0003;display:none;z-index:80;font-size:14px}.toast.show{display:block}
+@media(max-width:850px){.navlinks{display:none}.mobile-menu{display:block}.hero-grid,.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.portal-layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.internship-banner{display:block}}
+@media(max-width:560px){.hero{padding:60px 0}.cards{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}.sidebar{grid-template-columns:1fr 1fr}.task{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr}.portal-layout{padding-top:14px}.welcome{padding:22px}.panel{padding:17px}.hero h1{letter-spacing:-1.8px}}
+
+.certificate-preview{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff 72%,#fbf3f8 100%);border:8px double #9b1d59;padding:34px 28px;text-align:center;min-height:390px;margin:20px 0;border-radius:8px;box-shadow:0 15px 35px #18213b12}
+.certificate-preview:before,.certificate-preview:after{content:"";position:absolute;width:110px;height:110px;background:linear-gradient(135deg,#9b1d59,#7626d9);opacity:.12;transform:rotate(45deg)}
+.certificate-preview:before{top:-70px;left:-55px}.certificate-preview:after{bottom:-70px;right:-55px}
+.cert-brand{font-weight:800;letter-spacing:1px;color:#151a2d;font-size:19px}.cert-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,42px);letter-spacing:5px;color:#8f1c56;margin:25px 0 3px}.cert-name{font-family:'Playfair Display',Georgia,serif;font-size:clamp(25px,4vw,36px);margin:20px 0;color:#151a2d}.cert-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;margin-top:28px;font-size:12px;color:#536078}.status.pending{background:#fff2d9;color:#946000}.status.verified{background:#e6f8ee;color:#12864c}.payment-card{background:linear-gradient(120deg,#fff7fb,#f5f1ff);border:1px solid #ead8e8;border-radius:16px;padding:20px;margin:18px 0}.chat-launch{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:25px;box-shadow:0 12px 30px #5b164d55}.chat-panel{position:fixed;right:22px;bottom:92px;width:min(350px,calc(100vw - 32px));height:430px;max-height:70vh;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #10152b30;z-index:90;display:none;overflow:hidden}.chat-panel.open{display:flex;flex-direction:column}.chat-head{padding:15px;background:linear-gradient(100deg,#951b4c,#6324a9);color:#fff;font-weight:800;display:flex;justify-content:space-between}.chat-messages{padding:14px;flex:1;overflow:auto;background:#f7f8fb}.chat-msg{padding:10px 12px;border-radius:12px;background:#fff;margin:8px 0;max-width:90%;font-size:13px;line-height:1.5}.chat-msg.user{margin-left:auto;background:#f4e9f2}.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat-input input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px}.chat-input button{border:0;border-radius:10px;background:var(--pink);color:#fff;padding:0 13px;font-weight:700}
+@media(max-width:560px){.certificate-preview{padding:24px 15px;min-height:360px}.chat-launch{right:14px;bottom:14px}.chat-panel{right:12px;bottom:82px}}
+
+/* Codex signature motion strip + refined offer letter layout */
+.motion-strip{background:#961c50;color:#fff;overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22;padding:13px 0;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.motion-track{display:inline-flex;gap:38px;min-width:max-content;animation:codex-marquee 32s linear infinite}
+.motion-track span{display:inline-flex;align-items:center;gap:12px}.motion-track i{color:#ffb7d5;font-style:normal}
+@keyframes codex-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.motion-strip:hover .motion-track{animation-play-state:paused}
+.offer-note{border-left:4px solid #b88a42;background:#fbf7ef;padding:14px 16px;color:#61533d;border-radius:0 10px 10px 0;margin:18px 0;font-size:13px;line-height:1.6}
+
+
+/* Keep the public site readable even if an optional script fails. */
+#marketing{display:block;visibility:visible;min-height:60vh}
+#siteHeader{display:flex;visibility:visible}
+</style>
+<script>
+window.addEventListener('error',function(e){
+  console.error('Codex startup error:',e.message,e.filename,e.lineno);
+  var root=document.getElementById('marketing');
+  if(root && !root.innerText.trim()){root.innerHTML='<section class="container" style="padding:60px 0"><h1>Welcome to Codex Solutions</h1><p>Our website is loading in limited mode. Please refresh the page or try again shortly.</p><button class="btn" onclick="location.reload()">Refresh website</button></section>';root.style.display='block';}
+});
+</script>
+
+</head>
+<body>
+<header id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="brand-mark">C</span><span>CODEX SOLUTIONS<small>TECHNOLOGY • TRAINING • CAREERS</small></span></a>
+    <nav class="navlinks"><a href="#home">Home</a><a href="#services">Services</a><a href="#academy">Academy</a><a href="#internships">Internships</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div><button class="btn secondary" onclick="showPortal()">Student Portal</button> <button class="btn" onclick="showPortal()">Apply Now</button></div>
+    <button class="mobile-menu" onclick="showPortal()">Portal ☰</button>
+  </div>
+</header>
+
+<main id="marketing">
+<section class="hero" id="home"><div class="container hero-grid">
+  <div><span class="eyebrow">✦ TECHNOLOGY • TRAINING • CAREERS</span><h1>Building Skills.<br>Creating <span class="gradient">Opportunities.</span></h1>
+  <p>Codex Solutions delivers modern software development, digital experiences and practical technology learning to help businesses and aspiring professionals move forward.</p>
+  <div class="hero-actions"><a class="btn" href="#services">Explore Services →</a><a class="btn secondary" href="#internships">Explore Internships</a></div></div>
+  <div class="mock-panel"><div class="mock-top"><span>CODEX / DIGITAL WORKSPACE</span><span>● ● ●</span></div><h3>Modern Technology Solutions</h3><p style="color:#aeb9cf">Build • Learn • Launch</p><div class="tech-pills"><span>React</span><span>JavaScript</span><span>Python</span><span>Java</span><span>Firebase</span></div><div class="mock-stats"><div class="mock-stat"><b>Web Apps</b>Modern responsive experiences</div><div class="mock-stat"><b>Software</b>Solutions for real needs</div><div class="mock-stat"><b>Training</b>Practical skill development</div><div class="mock-stat"><b>Career</b>Learn with purpose</div></div></div>
+</div></section>
+<div class="motion-strip" aria-label="Codex Solutions updates"><div class="motion-track"><span>✦ Learn by building <i>◆</i> Internship applications open <i>◆</i> Real-world projects <i>◆</i> Student workspace <i>◆</i> Skills that move you forward <i>◆</i></span><span aria-hidden="true">✦ Learn by building <i>◆</i> Internship applications open <i>◆</i> Real-world projects <i>◆</i> Student workspace <i>◆</i> Skills that move you forward <i>◆</i></span></div></div>
+
+<section id="services"><div class="container"><div class="section-head"><div class="kicker">What we do</div><h2>Technology services built around your goals</h2><p>Flexible digital services for individuals, startups and growing organizations.</p></div><div class="cards">
+  <article class="card"><div class="ico">⌘</div><h3>Website Development</h3><p>Responsive business websites and landing pages designed for clarity and performance.</p></article>
+  <article class="card"><div class="ico">▣</div><h3>Web Applications</h3><p>Interactive web platforms, dashboards and workflow applications.</p></article>
+  <article class="card"><div class="ico">◇</div><h3>Custom Software</h3><p>Purpose-built software that supports your team's processes and needs.</p></article>
+  <article class="card"><div class="ico">▱</div><h3>Mobile Applications</h3><p>Mobile-first product experiences and application development.</p></article>
+  <article class="card"><div class="ico">✧</div><h3>UI/UX Design</h3><p>Thoughtful user journeys, wireframes and polished interface design.</p></article>
+  <article class="card"><div class="ico">☁</div><h3>Cloud & Database</h3><p>Cloud-connected applications, database setup and ongoing maintenance.</p></article>
+</div></div></section>
+
+<section class="soft" id="about"><div class="container split"><div><div class="kicker" style="color:var(--pink);font-weight:800;letter-spacing:2px">WHY CODEX SOLUTIONS</div><h2>Practical technology. Meaningful progress.</h2><p class="muted">We focus on useful digital solutions and learning experiences that help people turn ideas into working outcomes.</p></div><div class="checklist"><div class="check"><b>✓</b><span><strong>Modern development</strong><br><small class="muted">Current tools and responsive engineering practices.</small></span></div><div class="check"><b>✓</b><span><strong>Practical learning</strong><br><small class="muted">Structured tasks and project-based skill building.</small></span></div><div class="check"><b>✓</b><span><strong>Clear communication</strong><br><small class="muted">Transparent project and learning milestones.</small></span></div><div class="check"><b>✓</b><span><strong>Supportive experience</strong><br><small class="muted">Guidance throughout the platform journey.</small></span></div></div></div></section>
+
+<section id="academy"><div class="container"><div class="section-head"><div class="kicker">Codex Academy</div><h2>Learn. Build. Grow.</h2><p>Explore technology learning tracks designed to develop practical foundations.</p></div><div class="cards">
+  <article class="card"><div class="ico">⌨</div><h3>Full Stack Development</h3><p>Frontend, backend, APIs and databases.</p></article><article class="card"><div class="ico">🐍</div><h3>Python Programming</h3><p>Programming foundations and practical projects.</p></article><article class="card"><div class="ico">◈</div><h3>Java Development</h3><p>Core Java, object-oriented programming and applications.</p></article>
+</div></div></section>
+
+<section class="soft" id="internships"><div class="container"><div class="internship-banner"><div><div class="kicker" style="color:#ff9bc8;font-weight:800;letter-spacing:2px">INTERNSHIP PROGRAMS</div><h2 style="font-size:clamp(28px,4vw,42px);margin:12px 0">Launch your learning journey with Codex Solutions.</h2><p>Explore guided internship tracks, complete learning tasks and track your progress through a dedicated student workspace.</p></div><button class="btn" onclick="showPortal()">Open Student Portal →</button></div></div></section>
+</main>
+
+<div id="portal" class="portal-wrap" style="display:none">
+  <div class="portal-top"><div class="container"><a class="brand" href="#" onclick="showMarketing();return false"><span class="brand-mark">C</span><span>CODEX SOLUTIONS<small>STUDENT WORKSPACE</small></span></a><div><span id="studentLabel" style="font-weight:700;margin-right:12px">Student</span><button class="btn secondary" onclick="showMarketing()">Main Website</button></div></div></div>
+  <div class="announcement"><span>CODEX SOLUTIONS INTERNSHIP JOURNEY • Complete each task at your pace • Submit GitHub and LinkedIn links for review • Claim your completion certificate after all required tasks are approved</span></div><div class="container portal-layout">
+    <aside class="sidebar">
+      <a class="side-link active" href="#" onclick="switchTab('dashboard',this);return false">▦ Dashboard</a>
+      <a class="side-link" href="#" onclick="switchTab('tasks',this);return false">☑ My Tasks</a>
+      <a class="side-link" href="#" onclick="switchTab('offer',this);return false">▤ Offer Letter</a>
+      <a class="side-link" href="#" onclick="switchTab('lor',this);return false">▤ Letter of Recommendation</a>
+      <a class="side-link" href="#" onclick="switchTab('rewards',this);return false">🎁 Career Rewards</a>
+      <a class="side-link" href="#" onclick="switchTab('refer',this);return false">↗ Refer & Earn</a>
+      <a class="side-link" href="#" onclick="switchTab('certificate',this);return false">🏅 Certificate</a>
+      <a class="side-link" href="#" onclick="switchTab('payment',this);return false">₹ Certificate Payment</a>
+      <a class="side-link" href="#" onclick="switchTab('verification',this);return false">✓ Verification</a>
+      <a class="side-link" href="#" onclick="switchTab('profile',this);return false">♙ My Profile</a>
+      <a class="side-link" href="#" onclick="switchTab('support',this);return false">ⓘ Support</a>
+      <a class="side-link" href="#" onclick="switchTab('admin',this);return false">⚙ Admin Review</a>
+      <a class="side-link" href="#" onclick="showMarketing();return false">↪ Logout</a>
+    </aside>
+    <div class="dashboard-main">
+      <div id="tab-dashboard">
+        <div class="welcome"><div style="font-size:13px;color:#e8a7c9;font-weight:700">STUDENT DASHBOARD</div><h1 style="margin:9px 0 5px">Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Track your internship progress, tasks and completion certificate.</p></div>
+        <div class="stat-grid"><div class="stat"><small>Internship Track</small><strong id="trackLabel" style="font-size:17px">Full Stack</strong></div><div class="stat"><small>Total Tasks</small><strong id="totalTasks">4</strong></div><div class="stat"><small>Approved Tasks</small><strong id="approvedTasks">0</strong></div><div class="stat"><small>Progress</small><strong id="progressText">0%</strong></div></div>
+        <div class="panel"><h2>Verification status</h2><p class="muted">Your submitted work is reviewed before it is marked approved.</p><div id="dashboardVerification"><span class="status pending">Verification Pending</span></div></div>
+        <div class="panel"><h2>Internship progress</h2><p class="muted">Complete all required tasks and get each one approved to unlock your completion certificate.</p><div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressCaption">0 of 4 tasks approved</div></div>
+        <div class="panel"><h2>Recent tasks</h2><div id="dashboardTasks"></div><button class="btn secondary" onclick="switchTab('tasks',document.querySelectorAll('.side-link')[1])">View all tasks</button></div>
+      </div>
+      <div id="tab-tasks" style="display:none"><div class="panel"><h2>My Internship Tasks</h2><p class="muted">Submit each assigned task for review. The verification team will review your work and update its approval status.</p><div id="taskList"></div></div></div>
+      <div id="tab-offer" style="display:none"><div class="panel"><h2>Internship Offer Letter</h2><p class="muted">Your offer letter is issued automatically after successful registration.</p><div id="offerStatus" class="notice">Complete registration to generate your offer letter.</div><div class="offer-note"><b>Your offer letter is issued at registration.</b><br>It confirms your selected internship track and registration reference. Internship and completion certificates are issued separately after their respective requirements are met.</div><button class="btn" id="offerDownload" onclick="downloadOfferLetter()" disabled>Download Offer Letter PDF ↓</button></div></div>
+      <div id="tab-certificate" style="display:none"><div class="panel"><h2>Internship Certificates</h2><p class="muted">Your internship and completion certificates become available after all assigned tasks are approved and the certificate payment is verified. Each document has its own certificate ID.</p><div id="certificateStatus"></div><div class="field"><label>Verify a certificate</label><input id="verifyCertificateId" placeholder="Enter certificate ID"><button class="btn secondary" onclick="verifyCertificatePublic()">Verify Certificate</button><div id="publicVerifyResult" class="muted"></div></div><div class="certificate-preview"><div class="cert-brand">CODEX SOLUTIONS</div><div style="font-size:10px;letter-spacing:3px;color:#81899a">TECHNOLOGY • TRAINING • CAREERS</div><div class="cert-title">CERTIFICATE</div><div style="font-size:10px;letter-spacing:4px;color:#64718a">OF COMPLETION</div><p style="margin-top:26px;color:#64718a">This certificate is presented to</p><div class="cert-name" id="certPreviewName">Student Name</div><p style="max-width:650px;margin:0 auto;color:#536078;line-height:1.8">For successfully completing the assigned internship programme and meeting the required completion criteria at Codex Solutions.</p><div class="cert-meta"><span><b>Completion Certificate ID:</b> <span id="certPreviewId">Pending</span><br><b>Internship Certificate ID:</b> <span id="internPreviewId">Pending</span><br><b>Issue date:</b> Upon approval</span><span style="text-align:right"><b>Authorized Signatory</b><br>Codex Solutions</span></div></div><div id="certificateDownloads"></div></div></div>
+      <div id="tab-lor" style="display:none"><div class="panel"><h2>Letter of Recommendation</h2><p class="muted">Your LOR becomes available after all internship tasks are approved and the programme review is completed.</p><div id="lorStatus" class="notice">Complete all assigned tasks and wait for mentor approval.</div></div></div>
+      <div id="tab-rewards" style="display:none"><div class="panel"><h2>Career Rewards</h2><div class="welcome"><div class="kicker">CERTIFICATE-PAID UNLOCK BUNDLE</div><h2>Your Career Accelerator Kit</h2><p>Complete your internship and claim your certificate to unlock the career roadmap, placement preparation resources and ATS resume guidance.</p></div><h3>Your Reward Progress</h3><div class="progress"><span id="rewardProgress"></span></div><p class="muted" id="rewardCaption">Start • Tasks complete • Certificate paid</p><div class="task"><b>9-Month AI Career Roadmap</b><span class="status">Locked until completion</span></div><div class="task"><b>Placement preparation kit</b><span class="status">Locked until completion</span></div><div class="task"><b>ATS resume & interview preparation</b><span class="status">Locked until completion</span></div></div></div>
+      <div id="tab-refer" style="display:none"><div class="panel"><h2>Refer & Earn</h2><p class="muted">Share your referral code with friends. Referral rewards should be enabled only after the programme owner configures and verifies the referral policy.</p><div class="notice">Your referral code: <b id="referralCode">Available after registration</b></div><button class="btn secondary" onclick="copyReferralCode()">Copy referral code</button></div></div>
+      <div id="tab-payment" style="display:none"><div class="panel"><h2>Certificate Payment</h2><p class="muted">Payment becomes available after all assigned tasks and LinkedIn/GitHub profile verification are approved.</p><div id="paymentStatus"></div><div class="payment-card"><b>Certificate processing fee</b><h2 id="paymentAmount" style="font-size:28px;margin:8px 0">₹100</h2><p class="muted">The final amount will be displayed securely when the payment order is created.</p><button class="btn" id="payButton" onclick="startCertificatePayment()" disabled>Pay & Generate Certificate</button></div><p class="muted" style="font-size:12px">Secure checkout is provided through the configured payment gateway. Do not share card, UPI PIN or banking passwords with anyone.</p></div></div>
+      <div id="tab-verification" style="display:none"><div class="panel"><h2>Verification Status</h2><p class="muted">Track the review status of your internship tasks and certificate.</p><div id="verificationStatus"></div><button class="btn secondary" onclick="refreshVerificationStatus()">Refresh Verification Status</button></div></div>
+      <div id="tab-profile" style="display:none"><div class="panel"><h2>My Profile</h2><div class="field"><label>Full name</label><input id="profileName" placeholder="Full name"></div><div class="field"><label>College</label><input id="profileCollege" placeholder="College name"></div><div class="field"><label>Internship domain</label><input id="profileTrack" disabled></div><div class="field"><label>LinkedIn profile URL</label><input id="profileLinkedIn" type="url" placeholder="https://www.linkedin.com/in/..."></div><div class="field"><label>GitHub profile URL</label><input id="profileGithub" type="url" placeholder="https://github.com/..."></div><button class="btn" onclick="saveProfile()">Save Profile & Submit for Verification</button><div class="notice">LinkedIn and GitHub links are submitted as evidence. A reviewer or connected verification service must confirm ownership and activity; entering a URL alone does not prove it.</div></div></div>
+      <div id="tab-support" style="display:none"><div class="panel"><h2>Support</h2><p class="muted">Need help with your internship? Send a message to the support team.</p><div class="field"><label>Your message</label><textarea id="supportMessage" rows="4" placeholder="Describe your question..."></textarea></div><button class="btn" onclick="sendSupport()">Submit Support Request</button></div></div>
+      <div id="tab-admin" style="display:none"><div class="panel"><h2>Admin Review Centre</h2><p class="muted">Review submitted tasks and student profile links. This local review interface is for testing; production must use server-side admin authentication and a shared database.</p><div class="notice">Protect this area with administrator login before publishing. Browser-only approvals are not secure or shared across devices.</div><h3>Task submissions</h3><div id="adminTaskList"></div><h3 style="margin-top:24px">LinkedIn & GitHub verification</h3><div id="adminProfileReview"></div><h3 style="margin-top:24px">Certificate verification</h3><div id="adminCertificateReview"></div><h3 style="margin-top:24px">Certificate images</h3><p class="muted">Upload PNG files with transparent backgrounds where possible. Signature: the Founder &amp; CEO hand signature. MSME logo and company stamp. Meta badge: only the official Meta Tech Provider logo, and only if Codex is onboarded.</p><div class="field"><label>Founder &amp; CEO signature (PNG)</label><input type="file" accept="image/png,image/jpeg" onchange="uploadAsset('signature',this)"></div><div class="field"><label>MSME logo (PNG)</label><input type="file" accept="image/png,image/jpeg" onchange="uploadAsset('msme',this)"></div><div class="field"><label>Company stamp (PNG)</label><input type="file" accept="image/png,image/jpeg" onchange="uploadAsset('stamp',this)"></div><div class="field"><label>Meta Tech Provider logo (PNG)</label><input type="file" accept="image/png,image/jpeg" onchange="uploadAsset('meta',this)"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<footer id="contact"><div class="container"><div class="footer-grid"><div><div class="brand" style="color:white"><span class="brand-mark">C</span><span>CODEX SOLUTIONS<small>TECHNOLOGY • TRAINING • CAREERS</small></span></div><p>Building Skills. Creating Opportunities. Digital services and practical technology learning.</p></div><div><h4>Explore</h4><a href="#services">Services</a><a href="#academy">Academy</a><a href="#internships">Internships</a></div><div><h4>Student Assistance</h4><p>Use the in-platform support and Codex Assistant for questions about tasks, payments and certificates.</p></div></div><div class="copyright">© 2026 Codex Solutions. All rights reserved.</div></div></footer>
+
+<div class="modal-backdrop" id="nameModal"><div class="modal"><div class="modal-head"><h2 id="authHeading">Student Registration</h2><button class="close" onclick="closeModal()">×</button></div>
+<div class="auth-tabs"><button id="registerModeBtn" class="auth-tab active" onclick="setAuthMode('register')">Create account</button><button id="loginModeBtn" class="auth-tab" onclick="setAuthMode('login')">Student login</button></div>
+<button type="button" class="google-btn" onclick="loginWithGoogle()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="or-line"><span>or use email</span></div>
+<div id="registerFields"><p class="muted">Create your student account first. Your offer letter is generated immediately after successful registration.</p>
+<div class="field"><label>Full name</label><input id="regName" placeholder="Enter your full name" autocomplete="name"></div><div class="field"><label>College name</label><input id="regCollege" placeholder="Enter your college"></div><div class="field"><label>Degree / Department</label><input id="regDegree" placeholder="e.g. B.E. Computer Science"></div><div class="field"><label>Internship track</label><select id="regTrack"><option>Full Stack Web Development</option><option>Web Development</option><option>Python Programming</option><option>Java Development</option><option>AI & Machine Learning</option><option>Data Science</option><option>Digital Marketing</option></select></div><div class="field"><label>Email address</label><input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email"></div><div class="field"><label>Mobile number (with country code)</label><input id="regPhone" type="tel" placeholder="+919876543210" autocomplete="tel"></div><div class="field" id="regPasswordField"><label>Create password</label><input id="regPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password"></div><button class="btn" onclick="registerStudent()">Register & Generate Offer Letter</button></div>
+<div id="loginFields" style="display:none"><p class="muted">Already registered? Sign in to continue to your student dashboard.</p><div class="field"><label>Email address</label><input id="loginEmail" type="email" placeholder="Registered email" autocomplete="email"></div><div class="field"><label>Registered mobile number</label><input id="loginPhone" type="tel" placeholder="+919876543210" autocomplete="tel"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password"></div><button class="btn" onclick="loginStudent()">Login with Email & Phone</button><button class="text-btn" onclick="resetStudentPassword()">Forgot password?</button></div>
+<p class="muted" style="font-size:12px;margin-top:15px">Your account is securely managed by Firebase Authentication. Sign in using the same email address and mobile number you provided during registration, together with your password.</p></div></div>
+<div class="toast" id="toast"></div>
+<button class="chat-launch" onclick="toggleChat()" aria-label="Open Codex assistant">✦</button>
+<div class="chat-panel" id="chatPanel"><div class="chat-head"><span>Codex Assistant</span><button onclick="toggleChat()" style="border:0;background:transparent;color:white;font-size:20px">×</button></div><div class="chat-messages" id="chatMessages"><div class="chat-msg">Hello! I'm the Codex Solutions assistant. Ask me about tasks, verification, payments or certificates.</div></div><div class="chat-input"><input id="chatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div></div>
+
+<script>
+const initialTasks=[
+ {id:1,title:"Upload Offer Letter on LinkedIn",desc:"Download your offer letter, share it on LinkedIn, tag Codex Solutions and submit the post link.",approved:false,submitted:false,kind:"Prerequisite"},
+ {id:2,title:"Week 1 — Personal Portfolio Website",desc:"Build a responsive portfolio using HTML, CSS and JavaScript. Submit your GitHub repository and LinkedIn post.",approved:false,submitted:false,kind:"Module 01"},
+ {id:3,title:"Week 2 — Student Registration & Management App (React)",desc:"Build a React application with registration, student details, search, edit, delete and form validation.",approved:false,submitted:false,kind:"Module 02"},
+ {id:4,title:"Week 3 — Student Management REST API",desc:"Develop REST APIs using Node.js and Express with database connectivity and CRUD operations.",approved:false,submitted:false,kind:"Module 03"},
+ {id:5,title:"Week 4 — Full Stack Student Management System",desc:"Integrate frontend and backend, complete CRUD and search, test the application and submit your live demo.",approved:false,submitted:false,kind:"Module 04"}
+];
+let tasks=JSON.parse(localStorage.getItem("codexStudentTasks")||"null")||initialTasks;
+let studentName=localStorage.getItem("codexStudentName")||"Student";
+let student=JSON.parse(localStorage.getItem("codexStudentProfile")||"null");
+let profileVerification=localStorage.getItem("codexProfileVerification")||"Pending";
+
+function save(){localStorage.setItem("codexStudentTasks",JSON.stringify(tasks));localStorage.setItem("codexStudentName",studentName);window.dispatchEvent(new CustomEvent("codex:data",{detail:{student,tasks,studentName,profileVerification}}))}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function showPortal(){document.getElementById("marketing").style.display="none";document.getElementById("siteHeader").style.display="none";document.getElementById("contact").style.display="none";document.getElementById("portal").style.display="none";setAuthMode(student?"login":"register");document.getElementById("nameModal").classList.add("show")}
+function showMarketing(){document.getElementById("portal").style.display="none";document.getElementById("marketing").style.display="block";document.getElementById("siteHeader").style.display="block";document.getElementById("contact").style.display="block"}
+function closeModal(){document.getElementById("nameModal").classList.remove("show")}
+function setAuthMode(mode){const reg=mode==='register';if(!window.googleSignup||!reg){window.googleSignup=false;const em=document.getElementById('regEmail');if(em)em.readOnly=false;const pf=document.getElementById('regPasswordField');if(pf)pf.style.display='block'}document.getElementById('registerFields').style.display=reg?'block':'none';document.getElementById('loginFields').style.display=reg?'none':'block';document.getElementById('authHeading').textContent=reg?'Student Registration':'Student Login';document.getElementById('registerModeBtn').classList.toggle('active',reg);document.getElementById('loginModeBtn').classList.toggle('active',!reg)}
+function enterStudentWorkspace(profile){student=profile;tasks=restoreTasks(profile);localStorage.setItem('codexStudentTasks',JSON.stringify(tasks));studentName=profile.name||'Student';localStorage.setItem('codexStudentProfile',JSON.stringify(student));localStorage.setItem('codexStudentName',studentName);closeModal();document.getElementById('portal').style.display='block';render();toast('Welcome to your Codex student workspace.')}
+async function waitForFirebase(){for(let i=0;i<40;i++){if(window.codexAuth)return;if(window.codexInitError)throw new Error('Supabase failed to load: '+(window.codexInitError.message||window.codexInitError)+'. Check your internet connection and reload.');await new Promise(r=>setTimeout(r,250))}throw new Error('Could not reach Supabase. Check your internet connection and reload.')}
+async function loginStudent(){try{await waitForFirebase();const email=document.getElementById('loginEmail').value.trim(),phone=document.getElementById('loginPhone').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!phone||!password)throw new Error('Enter your registered email, mobile number and password.');const profile=await window.codexAuth.loginEmail(email,phone,password);enterStudentWorkspace(profile)}catch(e){toast(e.message||'Login failed. Check your credentials.')}}
+async function loginWithGoogle(){try{await waitForFirebase();const r=await window.codexAuth.loginGoogle();if(r.profile){window.googleSignup=false;enterStudentWorkspace(r.profile);return}
+ // First Google sign-in: collect the remaining profile details
+ window.googleSignup=true;setAuthMode('register');document.getElementById('regName').value=r.name||'';const em=document.getElementById('regEmail');em.value=r.email||'';em.readOnly=true;document.getElementById('regPasswordField').style.display='none';document.getElementById('authHeading').textContent='Complete your profile';toast('Signed in with Google. Add your college, degree and mobile number to finish.')}catch(e){toast(e.message||'Google sign-in failed.')}}
+async function resetStudentPassword(){try{const email=document.getElementById('loginEmail').value.trim();if(!email)throw new Error('Enter your registered email first.');await window.codexAuth.resetPassword(email);toast('Password reset email sent.')}catch(e){toast(e.message||'Could not send reset email.')}}
+async function registerStudent(){
+ const val=id=>document.getElementById(id).value.trim();
+ const data={name:val('regName'),college:val('regCollege'),degree:val('regDegree'),track:document.getElementById('regTrack').value,email:val('regEmail'),phone:val('regPhone'),password:document.getElementById('regPassword').value,registeredAt:new Date().toISOString()};
+ if(window.googleSignup){data.googleUser=true;data.password='google'}
+ if(!data.name||!data.college||!data.degree||!data.email||!data.phone||!data.password){toast('Please complete all registration fields.');return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){toast('Enter a valid email address.');return}
+ if(!/^\+[1-9]\d{7,14}$/.test(data.phone)){toast('Enter phone number with country code, e.g. +919876543210.');return}
+ if(!data.googleUser&&data.password.length<6){toast('Password must contain at least 6 characters.');return}
+ try{await waitForFirebase();const profile=await window.codexAuth.register(data);window.googleSignup=false;student=profile;studentName=profile.name;tasks=tasksForTrack(profile.track);localStorage.setItem('codexStudentTasks',JSON.stringify(tasks));localStorage.setItem('codexStudentProfile',JSON.stringify(student));localStorage.setItem('codexStudentName',studentName);save();closeModal();document.getElementById('portal').style.display='block';render();toast('Registration successful. Your offer letter is ready. Tap Download Offer Letter PDF in the Offer Letter tab.');switchTab('offer',document.querySelector('.side-link[onclick*=\'offer\']'));}catch(e){toast(e.message||'Registration failed. Please try again.')}}
+function enterPortal(){setAuthMode("login")}
+
+/* ---- Track-based task assignment ---- */
+const TRACK_MODULES={
+"Full Stack Web Development":[
+ {t:"Week 1 — Personal Portfolio Website",d:"Build a responsive portfolio using HTML, CSS and JavaScript. Submit your GitHub repository and LinkedIn post."},
+ {t:"Week 2 — Student Registration & Management App (React)",d:"Build a React application with registration, student details, search, edit, delete and form validation."},
+ {t:"Week 3 — Student Management REST API",d:"Develop REST APIs using Node.js and Express with database connectivity and CRUD operations."},
+ {t:"Week 4 — Full Stack Student Management System",d:"Integrate frontend and backend, complete CRUD and search, test the application and submit your live demo."}],
+"Web Development":[
+ {t:"Week 1 — Responsive Landing Page",d:"Build a responsive landing page with HTML and CSS. Submit your GitHub repository and LinkedIn post."},
+ {t:"Week 2 — Interactive Business Website",d:"Add JavaScript interactivity, a form with validation and a mobile-friendly navigation menu."},
+ {t:"Week 3 — Website with Dynamic Content",d:"Fetch and render data from a public API, with loading and error states."},
+ {t:"Week 4 — Deployed Multi-Page Website",d:"Build and deploy a multi-page website with a contact form and submit your live link."}],
+"Python Programming":[
+ {t:"Week 1 — Python Fundamentals Project",d:"Build a command-line expense tracker using variables, loops, functions and file handling."},
+ {t:"Week 2 — Data Structures & OOP Project",d:"Model a library or inventory system with classes, lists, dictionaries and exception handling."},
+ {t:"Week 3 — Database-Backed Python App",d:"Connect a Python app to SQLite or MySQL and implement add, view, update and delete operations."},
+ {t:"Week 4 — Final Python Application",d:"Build a complete menu-driven or web-based Python application and document it in your GitHub repository."}],
+"Java Development":[
+ {t:"Week 1 — Java OOP Console Project",d:"Build a console-based bank or library system using classes, objects, inheritance and interfaces."},
+ {t:"Week 2 — Collections & Exception Handling",d:"Extend the project with collections for storage, custom exceptions and input validation."},
+ {t:"Week 3 — Java Database Application",d:"Connect the application to MySQL using JDBC and implement full CRUD operations."},
+ {t:"Week 4 — Final Java Application",d:"Build a complete Java application with a simple GUI or REST endpoint and document it in your GitHub repository."}],
+"AI & Machine Learning":[
+ {t:"Week 1 — Data Analysis with Python",d:"Clean and explore a public dataset with NumPy and pandas, with at least three visualisations."},
+ {t:"Week 2 — First Machine Learning Model",d:"Train and evaluate a classification or regression model with scikit-learn and report the results."},
+ {t:"Week 3 — Neural Network Project",d:"Build a small neural network with TensorFlow or PyTorch for an image or text classification task."},
+ {t:"Week 4 — Deployed AI Application",d:"Package your best model into a simple web app with Streamlit or Flask and submit the live link."}],
+"Data Science":[
+ {t:"Week 1 — Exploratory Data Analysis",d:"Perform exploratory data analysis on a public dataset with pandas and document your findings in a notebook."},
+ {t:"Week 2 — Statistical Analysis Report",d:"Apply descriptive and inferential statistics to answer a business question and present the results."},
+ {t:"Week 3 — Data Pipeline & SQL",d:"Load data into a database, write SQL queries with joins and aggregations, and automate a cleaning script."},
+ {t:"Week 4 — Interactive Dashboard",d:"Build an interactive dashboard with Power BI, Tableau or Streamlit and submit the published link."}],
+"Digital Marketing":[
+ {t:"Week 1 — Brand & Audience Research",d:"Define a target audience and brand positioning for a business and submit it as a research document."},
+ {t:"Week 2 — SEO Audit",d:"Audit a website's on-page SEO, research keywords and submit your recommendations."},
+ {t:"Week 3 — Social Media Campaign Plan",d:"Create a four-week content calendar and campaign plan across two platforms."},
+ {t:"Week 4 — Analytics & Performance Report",d:"Set up campaign tracking with Google Analytics and submit a performance report with insights."}]
+};
+function tasksForTrack(track){
+ const mods=TRACK_MODULES[track]||TRACK_MODULES["Full Stack Web Development"];
+ return [{id:1,title:"Upload Offer Letter on LinkedIn",desc:"Download your offer letter, share it on LinkedIn, tag Codex Solutions and submit the post link.",approved:false,submitted:false,kind:"Prerequisite"}]
+  .concat(mods.map((m,i)=>({id:i+2,title:m.t,desc:m.d,approved:false,submitted:false,kind:"Module 0"+(i+1)})));
+}
+function restoreTasks(profile){
+ const base=tasksForTrack(profile&&profile.track);
+ const old=Array.isArray(profile&&profile.tasks)?profile.tasks:[];
+ return base.map(t=>{const o=old.find(x=>x.title===t.title);return o?{...t,submitted:!!o.submitted,approved:!!o.approved}:t});
+}
+
+/* ---- Certificate assets (uploaded from Admin Review Centre) ---- */
+function getAsset(k){try{return localStorage.getItem("codexAsset_"+k)||""}catch(e){return ""}}
+function uploadAsset(k,input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{localStorage.setItem("codexAsset_"+k,r.result);toast("Saved "+k+" image for certificates.");render()}catch(e){toast("Image too large to store. Please use a smaller PNG.")}};
+ r.readAsDataURL(f);
+}
+function imgFmt(d){return /^data:image\/jpe?g/i.test(d)?"JPEG":"PNG"}
+
+/* MSME logo, round stamp and Meta badge row (used on both certificates) */
+function drawComplianceRow(doc,cfg,y){
+ const NAVY=[11,31,68],GOLD=[184,138,66],MUTED=[90,97,115];
+ const msme=getAsset("msme");
+ doc.setFillColor(255,255,255);doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.roundedRect(92,y,40,24,2,2,"FD");
+ if(msme){try{doc.addImage(msme,imgFmt(msme),96,y+2,32,20)}catch(e){}}
+ else{
+  doc.setTextColor(...NAVY);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("CODEX",112,y+9.5,{align:"center"});
+  doc.setFont("helvetica","normal");doc.setFontSize(3.6);doc.setTextColor(...MUTED);doc.text("COMPANY",112,y+12.6,{align:"center"});
+  doc.setFont("helvetica","bold");doc.setFontSize(5.2);doc.setTextColor(...NAVY);doc.text("",112,y+17.5,{align:"center"});
+  doc.setFont("helvetica","normal");doc.setFontSize(4.2);doc.setTextColor(...MUTED);doc.text("",112,y+21,{align:"center"});
+ }
+ const stamp=getAsset("stamp");
+ if(stamp){try{doc.addImage(stamp,imgFmt(stamp),136.5,y,24,24)}catch(e){}}
+ else{
+  doc.setDrawColor(...NAVY);doc.setLineWidth(.6);doc.circle(148.5,y+12,11.5,"S");doc.setLineWidth(.2);doc.circle(148.5,y+12,10,"S");
+  doc.setTextColor(...NAVY);doc.setFont("helvetica","bold");doc.setFontSize(4.6);doc.text("CODEX SKILLS",148.5,y+9.5,{align:"center"});doc.text("& TECHNOLOGIES",148.5,y+12.5,{align:"center"});
+  doc.setFontSize(4);doc.setTextColor(...GOLD);doc.text("CHENNAI  |  MSME",148.5,y+16.3,{align:"center"});
+ }
+ if(cfg.metaTechProvider){
+  const meta=getAsset("meta");
+  doc.setFillColor(...(meta?[255,255,255]:NAVY));doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.roundedRect(164,y,40,24,2,2,"FD");
+  if(meta){try{doc.addImage(meta,imgFmt(meta),167,y+2,34,20)}catch(e){}}
+  else{
+   doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("META",184,y+9.5,{align:"center"});
+   doc.setFontSize(5);doc.text("TECH PROVIDER",184,y+13.5,{align:"center"});
+   doc.setFont("helvetica","normal");doc.setFontSize(3.8);doc.setTextColor(200,210,230);doc.text("Business Messaging Partner",184,y+17.5,{align:"center"});
+  }
+ }
+}
+
+let payPromptShown=false;
+function maybePromptPayment(){
+ if(!student||!allApproved()||isPaid()||payPromptShown)return;
+ payPromptShown=true;
+ const m=document.createElement("div");m.className="modal-backdrop show";
+ m.innerHTML='<div class="modal"><div class="modal-head"><h2>All tasks approved</h2></div><p class="muted">Pay the ₹100 certificate processing fee to generate your Internship Certificate and Completion Certificate, signed by our Founder & CEO.</p><div class="payment-card"><b>Certificate processing fee</b><h2 style="font-size:28px;margin:8px 0">₹100</h2></div><button class="btn" id="payPromptPay">Pay ₹100 & Get Certificate</button> <button class="btn secondary" id="payPromptLater">Later</button></div>';
+ document.body.appendChild(m);
+ m.querySelector("#payPromptPay").onclick=()=>{m.remove();startCertificatePayment()};
+ m.querySelector("#payPromptLater").onclick=()=>m.remove();
+}
+
+function switchTab(tab,el){document.querySelectorAll('[id^="tab-"]').forEach(x=>x.style.display="none");document.getElementById("tab-"+tab).style.display="block";document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");render()}
+function allApproved(){return tasks.length>0&&tasks.every(t=>t.approved)}
+function isCertificateEligible(){return allApproved()}
+function isPaid(){return localStorage.getItem("codexCertificatePaid")==="yes"}
+function isCertApproved(){return localStorage.getItem("codexCertificateVerified")==="yes"}
+async function refreshVerificationStatus(){
+ try{
+  const response=await fetch('/api/student/verification-status',{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Verification service unavailable');
+  const data=await response.json();
+  if(Array.isArray(data.tasks)){data.tasks.forEach(remote=>{const local=tasks.find(t=>String(t.id)===String(remote.id));if(local){local.submitted=!!remote.submitted;local.approved=!!remote.approved}});save()}
+  if(data.paymentVerified)localStorage.setItem('codexCertificatePaid','yes');
+  if(data.certificateVerified)localStorage.setItem('codexCertificateVerified','yes');
+  if(data.profileVerification==='Approved'||data.profileVerification==='Pending'){profileVerification=data.profileVerification;localStorage.setItem('codexProfileVerification',profileVerification)}
+  render();toast('Verification status updated.');
+ }catch(error){toast('Live verification requires the connected student portal.');}
+}
+function render(){maybePromptPayment();
+ document.getElementById("studentLabel").textContent=studentName;document.getElementById("welcomeName").textContent=studentName;document.getElementById("profileName").value=student?.name||studentName;
+ document.getElementById('profileCollege').value=student?.college||'';document.getElementById('profileTrack').value=student?.track||'';document.getElementById('profileLinkedIn').value=student?.linkedin||'';document.getElementById('profileGithub').value=student?.github||'';
+ document.getElementById('offerStatus').textContent=student?'Offer letter issued on '+new Date(student.registeredAt).toLocaleDateString('en-IN')+'. Your offer letter is ready to download.':'Register first to receive your offer letter.';document.getElementById('offerDownload').disabled=!student;
+ const approved=tasks.filter(t=>t.approved).length,pct=Math.round(approved/tasks.length*100);
+ document.getElementById("trackLabel").textContent=student?.track||"Not set";document.getElementById("totalTasks").textContent=tasks.length;document.getElementById("approvedTasks").textContent=approved;document.getElementById("progressText").textContent=pct+"%";document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressCaption").textContent=approved+" of "+tasks.length+" tasks approved";
+ const taskStatus=t=>t.approved?'<span class="status verified">Approved</span>':t.submitted?'<span class="status pending">Verification Pending</span>':'<span class="status">Not Submitted</span>';
+ document.getElementById("dashboardTasks").innerHTML=tasks.map(t=>`<div class="task"><div class="task-info"><div class="task-icon">✓</div><div><b>${t.title}</b><div class="muted">${t.desc}</div></div></div>${taskStatus(t)}</div>`).join("");
+ document.getElementById("taskList").innerHTML=tasks.map((t,i)=>`<article class="module-card"><div class="module-meta"><span>${escapeHTML(t.kind||("MODULE "+String(i+1).padStart(2,"0")))}</span><span>${t.approved?'<span class="status verified">● Completed</span>':t.submitted?'<span class="status pending">● Under review</span>':'<span class="status">● Not submitted</span>'}</span></div><h3>${escapeHTML(t.title)}</h3><p class="muted">${escapeHTML(t.desc)}</p><b style="font-size:12px;color:#64748b">KEY OBJECTIVES</b><ul><li>Complete the project according to the selected internship domain.</li><li>Build and test your own implementation; include clear documentation.</li><li>Submit working evidence and explain the important features.</li></ul><b style="font-size:12px;color:#64748b">DELIVERABLES REQUIRED</b><div><span class="deliverable-chip">GitHub Repository</span><span class="deliverable-chip">Live Demo / Project Link</span><span class="deliverable-chip">LinkedIn Post (if requested)</span></div>${t.approved?`<div class="submit-box"><b>✓ Approved</b><p class="muted">${escapeHTML(t.adminFeedback||'This task has been approved.')}</p></div>`:`<div class="submit-box"><b>SUBMIT YOUR WORK</b><label class="muted" for="repo-${t.id}">GitHub / project repository URL</label><input id="repo-${t.id}" type="url" placeholder="https://github.com/username/project" value="${escapeAttr(t.repositoryUrl||'')}"><label class="muted" for="live-${t.id}">Live demo URL (if available)</label><input id="live-${t.id}" type="url" placeholder="https://your-project.netlify.app" value="${escapeAttr(t.liveUrl||'')}"><label class="muted" for="notes-${t.id}">Notes for reviewer</label><input id="notes-${t.id}" type="text" placeholder="Briefly describe what you completed" value="${escapeAttr(t.notes||'')}">${t.submitted?`<span class="status pending">${escapeHTML(t.reviewStatus||'Verification Pending')}</span><div class="review-timer">${escapeHTML(t.reviewMessage||'Automated pre-check is complete. Waiting for authorised review.')}</div><button class="small-btn" onclick="submitTask(${t.id})">Edit / Resubmit</button>`:`<button class="btn" onclick="submitTask(${t.id})">Submit for Review →</button>`}</div>`}</article>`).join("");
+ document.getElementById("adminTaskList").innerHTML=tasks.map(t=>`<div class="task"><div style="flex:1"><b>${t.title}</b><div class="muted">${t.desc}<br>Repository: ${t.repositoryUrl?`<a href="${escapeAttr(t.repositoryUrl)}" target="_blank" rel="noopener">Open submission</a>`:"Not supplied"}<br>Live demo: ${t.liveUrl?`<a href="${escapeAttr(t.liveUrl)}" target="_blank" rel="noopener">Open demo</a>`:"Not supplied"}</div><div style="margin-top:7px">${taskStatus(t)}</div></div><div class="task-actions">${t.submitted&&!t.approved?`<button class="small-btn approve" onclick="adminApproveTask(${t.id})">Approve task</button>`:''}${t.approved?`<button class="small-btn" onclick="adminReopenTask(${t.id})">Reopen</button>`:''}</div></div>`).join("");
+ document.getElementById("adminProfileReview").innerHTML=student?`<div class="task"><div style="flex:1"><b>${escapeHTML(student.name)}</b><div class="muted">LinkedIn: ${student.linkedin?`<a href="${escapeAttr(student.linkedin)}" target="_blank" rel="noopener">Open profile</a>`:'Not submitted'}<br>GitHub: ${student.github?`<a href="${escapeAttr(student.github)}" target="_blank" rel="noopener">Open profile</a>`:'Not submitted'}</div><span class="status ${profileVerification==='Approved'?'verified':'pending'}">${profileVerification==='Approved'?'Approved':'Verification Pending'}</span></div><div class="task-actions"><button class="small-btn approve" onclick="adminSetProfileStatus('Approved')">Approve links</button><button class="small-btn" onclick="adminSetProfileStatus('Pending')">Set pending</button></div></div>`:'<p class="muted">No student is registered in this browser yet.</p>';
+ document.getElementById("adminCertificateReview").innerHTML=isCertificateEligible()?`<p class="muted">All assigned tasks are approved. Payment status: ${isPaid()?'Paid':'Pending'}. Certificate verification: ${isCertApproved()?'Approved':'Pending'}.</p><button class="small-btn approve" onclick="adminSetCertificateStatus('Approved')">Approve certificate verification</button> <button class="small-btn" onclick="adminSetCertificateStatus('Pending')">Set pending</button>`:'<p class="muted">Certificate review unlocks after all tasks are approved.</p>';
+
+ const tasksReady=allApproved(),ready=isCertificateEligible(),paid=isPaid(),certOk=isCertApproved();
+ document.getElementById("lorStatus").innerHTML=tasksReady?"All five tasks are approved. Your LOR is awaiting final mentor review.":"Complete all five tasks and wait for mentor approval.";document.getElementById("rewardProgress").style.width=(paid?100:tasksReady?66:approved/tasks.length*66)+"%";document.getElementById("rewardCaption").textContent=tasksReady?(paid?"Start ✓ • Tasks complete ✓ • Certificate paid ✓":"Start ✓ • Tasks complete ✓ • Certificate payment pending"):(approved+" of "+tasks.length+" tasks approved • Complete all tasks to unlock rewards");document.getElementById("referralCode").textContent=student?.uid?"CDX/INTERN/"+student.uid.slice(0,7).toUpperCase():"Available after registration";
+ document.getElementById("dashboardVerification").innerHTML=tasksReady?(ready?'<span class="status verified">Tasks & Profile Approved</span>':'<span class="status pending">Profile Verification Pending</span>'):'<span class="status pending">Task Verification Pending</span>'; 
+ document.getElementById("paymentStatus").innerHTML=!ready?'<div class="notice">Payment is locked until all assigned tasks and your LinkedIn/GitHub profile have been approved.</div>':paid?'<div class="notice" style="background:#eaf8ef;color:#146b3b">Payment confirmed. Your internship and completion certificates are ready.</div>':'<div class="notice" style="background:#fff6eb;color:#87511a">All tasks are approved. You can proceed to certificate payment.</div>';
+ document.getElementById("payButton").disabled=!ready||paid;
+ document.getElementById("payButton").textContent=paid?'Payment Completed':'Pay & Generate Certificate';
+ document.getElementById("certificateStatus").innerHTML=!tasksReady?`<div class="notice">Certificates locked. ${tasks.length-approved} task approval(s) remaining. Submit all tasks and wait for review.</div>`:!ready?'<div class="notice">All tasks are approved. Submit your LinkedIn and GitHub profile URLs and wait for profile verification approval.</div>':!paid?'<div class="notice">All tasks and profile links are approved. Complete the certificate payment to unlock both certificate downloads.</div>':`<div class="notice" style="background:#eaf8ef;color:#146b3b"><b>Certificates generated.</b><br>Payment is confirmed. Verification status: ${certOk?'Approved':'Pending'}.</div><p><b>Student:</b> ${studentName}<br><b>Track:</b> ${student?.track||'Internship Programme'}<br><b>Certificate ID:</b> ${makeCertId('CERT')}</p>`;
+ document.getElementById("certPreviewName").textContent=studentName;document.getElementById("certPreviewId").textContent=paid?makeCertId('CERT'):'Pending';document.getElementById("internPreviewId").textContent=paid?makeCertId('INTERN'):'Pending';
+ document.getElementById('certificateDownloads').innerHTML=ready&&paid?'<button class="btn" onclick="downloadInternCertificate()">Download Internship Certificate PDF ↓</button> <button class="btn secondary" onclick="downloadCertificate()">Download Completion Certificate PDF ↓</button>':'<span class="muted">Downloads unlock after task approval, LinkedIn/GitHub verification and successful payment verification.</span>';
+ document.getElementById("verificationStatus").innerHTML=`<div class="task"><div><b>Task verification</b><div class="muted">${approved} of ${tasks.length} tasks approved</div></div>${ready?'<span class="status verified">Approved</span>':'<span class="status pending">Pending</span>'}</div><div class="task"><div><b>LinkedIn & GitHub profile review</b><div class="muted">${student?.linkedin||'LinkedIn URL not submitted'}<br>${student?.github||'GitHub URL not submitted'}</div></div><span class="status ${profileVerification==='Approved'?'verified':'pending'}">${profileVerification==='Approved'?'Approved':'Verification Pending'}</span></div><div class="task"><div><b>Payment verification</b><div class="muted">Certificate processing payment</div></div>${paid?'<span class="status verified">Approved</span>':'<span class="status pending">Pending</span>'}</div><div class="task"><div><b>Certificate verification</b><div class="muted">Public certificate validation status</div></div>${certOk?'<span class="status verified">Approved</span>':'<span class="status pending">Pending</span>'}</div>`;
+}
+function copyReferralCode(){const code=student?.uid?'CDX/INTERN/'+student.uid.slice(0,7).toUpperCase():'';if(code)navigator.clipboard?.writeText(code).then(()=>toast('Referral code copied.')).catch(()=>toast(code));}
+function submitTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;const repo=document.getElementById('repo-'+id)?.value.trim()||'',live=document.getElementById('live-'+id)?.value.trim()||'',notes=document.getElementById('notes-'+id)?.value.trim()||'';if(!repo&&!live){toast('Add at least a GitHub repository or live project URL before submitting.');return}for(const u of [repo,live]){if(u&&!/^https?:\/\//i.test(u)){toast('Please enter valid links beginning with https://');return}}t.repositoryUrl=repo;t.liveUrl=live;t.notes=notes;t.submitted=true;t.approved=false;t.reviewStatus='Automated pre-check running';t.reviewMessage='Your submission is being checked for required links and basic completeness.';t.submittedAt=new Date().toISOString();save();render();toast('Submitted. Automated pre-check will finish in about 40 seconds.');setTimeout(()=>{const current=tasks.find(x=>x.id===id);if(!current||!current.submitted||current.approved)return;const hasLink=!!(current.repositoryUrl||current.liveUrl);current.reviewStatus=hasLink?'Pre-check complete · Awaiting admin review':'Needs resubmission';current.reviewMessage=hasLink?'The 40-second automated pre-check confirmed that submission links are present. This is not final approval; an authorised reviewer must inspect the work.':'No project link was found. Please edit and resubmit.';save();render();},40000)}
+function escapeHTML(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(value){return escapeHTML(value).replace(/`/g,'&#96;')}
+function adminApproveTask(id){const t=tasks.find(x=>x.id===id);if(!t||!t.submitted){toast('Student must submit this task before approval.');return}t.approved=true;t.adminFeedback='Approved by the Codex review team.';save();render();toast('Task approved. Student progress updated.')}
+function adminReopenTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;t.approved=false;t.submitted=false;save();render();toast('Task reopened for resubmission.')}
+function adminSetProfileStatus(status){profileVerification=status;localStorage.setItem('codexProfileVerification',status);render();toast('Profile verification status updated.')}
+function adminSetCertificateStatus(status){localStorage.setItem('codexCertificateVerified',status==='Approved'?'yes':'no');render();toast('Certificate verification status updated.')}
+function makeCertId(kind='CERT'){let id=localStorage.getItem('codex'+kind+'Id');if(!id){id='CDX/'+kind+'/'+new Date().getFullYear()+'/'+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem('codex'+kind+'Id',id)}return id}
+function pdfBase(title,subtitle){
+ if(!window.jspdf){toast('PDF service unavailable. Check your internet connection.');return null}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'}),W=210,H=297;
+ const NAVY=[17,28,52],BURGUNDY=[145,25,82],GOLD=[184,138,66],MUTED=[102,111,128];
+ doc.setFillColor(255,255,255);doc.rect(0,0,W,H,'F');
+ doc.setDrawColor(...GOLD);doc.setLineWidth(.75);doc.rect(9,9,W-18,H-18);doc.setLineWidth(.22);doc.rect(12,12,W-24,H-24);
+ doc.setFillColor(...NAVY);doc.roundedRect(18,18,15,15,3,3,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('C',25.5,28.5,{align:'center'});
+ doc.setTextColor(...NAVY);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('CODEX SOLUTIONS',39,24);
+ doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...MUTED);doc.text('TECHNOLOGY  •  TRAINING  •  CAREERS',39,29);
+ doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...NAVY);doc.text('CODEX SKILLS & TECHNOLOGIES',192,21,{align:'right'});
+ doc.setFont('helvetica','normal');doc.setFontSize(6);doc.setTextColor(...MUTED);doc.text('MSME / UDYAM REGISTERED ENTERPRISE',192,26,{align:'right'});doc.text('Major Activity: Services',192,30,{align:'right'});
+ doc.setDrawColor(...GOLD);doc.setLineWidth(.7);doc.line(18,39,192,39);
+ doc.setFillColor(250,246,248);doc.roundedRect(18,44,174,10,2,2,'F');doc.setTextColor(105,82,43);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text('BUSINESS BRAND: CODEX SOLUTIONS  |  REGISTERED ENTERPRISE: CODEX SKILLS & TECHNOLOGIES',105,50,{align:'center'});
+ doc.setTextColor(...BURGUNDY);doc.setFont('times','bold');doc.setFontSize(21);doc.text(title,105,72,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(subtitle,105,79,{align:'center'});
+ return doc;
+}
+async function ensureJsPDF(){
+ if(window.jspdf?.jsPDF)return true;
+ return await new Promise(resolve=>{
+  const existing=document.querySelector('script[data-codex-jspdf]');
+  if(existing){existing.addEventListener('load',()=>resolve(!!window.jspdf?.jsPDF),{once:true});existing.addEventListener('error',()=>resolve(false),{once:true});return;}
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.async=true;s.dataset.codexJspdf='1';
+  s.onload=()=>resolve(!!window.jspdf?.jsPDF);s.onerror=()=>resolve(false);document.head.appendChild(s);
+ });
+}
+function printOfferLetterFallback(){
+ if(!student){toast('Register first to generate your offer letter.');return;}
+ const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const issued=student.registeredAt?new Date(student.registeredAt):new Date();
+ const ref=String(student.studentCode||student.uid||student.id||'PENDING').replace(/[^A-Z0-9]/gi,'').toUpperCase().slice(0,12);
+ const w=window.open('','_blank');if(!w){toast('Allow pop-ups for this site, then tap Download Offer Letter again.');return;}
+ w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Codex Solutions — Internship Offer Letter</title><style>
+ *{box-sizing:border-box}body{margin:0;background:#eef0f4;color:#20283a;font:12px Arial,sans-serif}.paper{width:210mm;min-height:297mm;margin:18px auto;background:#fff;padding:17mm 17mm 15mm;border:1px solid #e1d8c7;position:relative}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #b88a42;padding-bottom:13px}.brand{display:flex;gap:11px;align-items:center}.mark{width:43px;height:43px;border-radius:10px;background:#111c34;color:#fff;display:grid;place-items:center;font:bold 25px Georgia}.brand h2{font-size:19px;margin:0;color:#111c34;letter-spacing:.4px}.brand small{display:block;color:#788094;font-size:8px;letter-spacing:1.2px;margin-top:4px}.reg{text-align:right;font-size:8px;line-height:1.6;color:#657084}.reg b{color:#111c34;font-size:9px}.strap{margin:13px 0 18px;padding:9px;text-align:center;background:#faf6f8;color:#70552c;font-size:8px;font-weight:bold;letter-spacing:.3px}.meta{display:flex;justify-content:space-between;color:#667085;font-size:9px;margin:15px 0 25px}.title{text-align:center;margin:0;color:#111c34;font: bold 25px Georgia}.sub{text-align:center;color:#941952;font-size:9px;font-weight:bold;letter-spacing:1px;margin:6px 0 27px}.salute{font-size:12px;margin:0 0 14px}.body{font-size:11px;line-height:1.75;color:#30394a}.details{margin:20px 0;border:1px solid #e5e7ed;border-radius:4px;overflow:hidden}.details h3{margin:0;padding:10px 13px;background:#f5f5fa;color:#111c34;font-size:9px;letter-spacing:.4px}.grid{display:grid;grid-template-columns:1fr 1fr}.cell{padding:9px 13px;border-top:1px solid #e8eaf0}.cell small{display:block;color:#858b98;font-size:7px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}.cell b{font-size:10px;color:#20283a}.note{font-size:9px;line-height:1.65;color:#4c5668;margin:13px 0}.signature{display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px}.signname{font:italic 25px 'Brush Script MT','Segoe Script',cursive;color:#10264f;margin-bottom:3px}.signline{width:150px;border-bottom:1px solid #aab0bb;padding-bottom:5px}.seal{width:88px;height:88px;border:2px solid #14233f;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#14233f;outline:1px solid #b88a42;outline-offset:4px;font-size:8px;font-weight:bold;line-height:1.4}.seal span{font-size:6px;color:#9a7840;display:block;margin-top:4px}.foot{position:absolute;bottom:11mm;left:17mm;right:17mm;border-top:1px solid #e5e7ed;padding-top:7px;text-align:center;color:#818796;font-size:7px;letter-spacing:.5px}.foot strong{color:#6f5262}@page{size:A4;margin:0}@media print{body{background:#fff}.paper{margin:0;border:0;min-height:297mm;box-shadow:none;break-after:avoid}}
+ </style></head><body><main class="paper"><header class="top"><div class="brand"><div class="mark">C</div><div><h2>CODEX SOLUTIONS</h2><small>TECHNOLOGY • TRAINING • CAREERS</small></div></div><div class="reg"><b>CODEX SKILLS &amp; TECHNOLOGIES</b><br>MSME / UDYAM REGISTERED ENTERPRISE<br>Major Activity: Services</div></header><div class="strap">BUSINESS BRAND: CODEX SOLUTIONS&nbsp; | &nbsp;REGISTERED ENTERPRISE: CODEX SKILLS &amp; TECHNOLOGIES</div><div class="meta"><span>Offer Letter Ref: COD-${safe(ref)}</span><span>Date of Issue: ${safe(issued.toLocaleDateString('en-IN'))}</span></div><h1 class="title">INTERNSHIP OFFER LETTER</h1><div class="sub">OFFICIAL REGISTRATION CONFIRMATION</div><p class="salute">Dear <b>${safe(student.name||studentName)},</b></p><p class="body">We are pleased to offer you an internship opportunity with <b>Codex Solutions</b>, the business brand of <b>CODEX SKILLS &amp; TECHNOLOGIES</b>, in the domain of <b>${safe(student.track||'Selected Internship Domain')}</b>. This letter confirms that your registration has been received and recorded in our student programme.</p><section class="details"><h3>STUDENT &amp; PROGRAMME DETAILS</h3><div class="grid"><div class="cell"><small>Student Name</small><b>${safe(student.name||studentName)}</b></div><div class="cell"><small>Registration / Student ID</small><b>${safe(student.studentCode||student.uid||student.id||'Pending')}</b></div><div class="cell"><small>Internship Domain</small><b>${safe(student.track||'As selected')}</b></div><div class="cell"><small>Programme Duration</small><b>As specified in programme schedule</b></div><div class="cell"><small>College / Institution</small><b>${safe(student.college||'Not provided')}</b></div><div class="cell"><small>Department / Degree</small><b>${safe(student.degree||'Not provided')}</b></div><div class="cell"><small>Registered Email</small><b>${safe(student.email||'As per registration')}</b></div><div class="cell"><small>Registered Mobile</small><b>${safe(student.phone||'As per registration')}</b></div></div></section><p class="note"><b>Programme participation:</b> During the programme, you will work through the learning activities and practical tasks assigned to your selected domain. You are expected to complete the tasks, submit the required work through the student portal, and follow the programme instructions and professional standards.</p><p class="note"><b>Review and certification:</b> Submissions are subject to review. Internship completion certificates and other programme documents are separate from this offer letter and are issued only after the applicable programme requirements and verification have been completed.</p><p class="body">We welcome you to the Codex Solutions learning programme and wish you success in your professional development.</p><div class="signature"><div><b>For CODEX SKILLS &amp; TECHNOLOGIES</b><div class="signline"><div class="signname">THARUN G</div></div><b>THARUN G</b><br><span style="font-size:9px;color:#687386">Founder &amp; CEO | Codex Solutions</span></div><div class="seal">CODEX<br>SKILLS &amp;<br>TECHNOLOGIES<span>CHENNAI • TAMIL NADU</span></div></div><footer class="foot"><strong>CODEX SOLUTIONS</strong> • TECHNOLOGY • TRAINING • CAREERS<br>UDYAM REGISTRATION: UDYAM-TN-08-0155390 • Enterprise: CODEX SKILLS &amp; TECHNOLOGIES</footer></main><script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);
+ w.document.close();
+}
+async function downloadOfferLetter(){
+ try{
+  if(!student){toast('No student profile found. Please log in again.');return;}
+  const loaded=await ensureJsPDF();if(!loaded){toast('PDF service is unavailable. Opening the printable offer letter.');printOfferLetterFallback();return;}
+  const doc=pdfBase('INTERNSHIP OFFER LETTER','OFFICIAL REGISTRATION CONFIRMATION');if(!doc){printOfferLetterFallback();return;}
+  const issued=student.registeredAt?new Date(student.registeredAt):new Date();
+  const safe=v=>String(v??'').replace(/[<>]/g,' ');
+  const studentId=student.studentCode||student.uid||student.id||'Pending';
+  const navy=[17,28,52],burgundy=[145,25,82],gold=[184,138,66],muted=[102,111,128];
+  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...muted);
+  doc.text('Offer Letter Ref: COD-'+String(studentId).replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase(),18,63);
+  doc.text('Date of Issue: '+issued.toLocaleDateString('en-IN'),192,63,{align:'right'});
+  doc.setTextColor(30,38,58);doc.setFontSize(10);doc.text('Dear '+safe(student.name||studentName)+',',18,91);
+  const intro=`We are pleased to offer you an internship opportunity with Codex Solutions, the business brand of CODEX SKILLS & TECHNOLOGIES, in the domain of ${safe(student.track||'Selected Internship Domain')}. This letter confirms that your registration has been received and recorded in our student programme.`;
+  doc.setFontSize(9);doc.setTextColor(48,57,74);doc.text(doc.splitTextToSize(intro,174),18,101,{lineHeightFactor:1.55});
+  // Student details block
+  let y=127;doc.setFillColor(245,245,250);doc.roundedRect(18,y,174,9,1.5,1.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text('STUDENT & PROGRAMME DETAILS',23,y+6);
+  const details=[['STUDENT NAME',student.name||studentName],['REGISTRATION / STUDENT ID',studentId],['INTERNSHIP DOMAIN',student.track||'As selected'],['PROGRAMME DURATION','As specified in programme schedule'],['COLLEGE / INSTITUTION',student.college||'Not provided'],['DEPARTMENT / DEGREE',student.degree||'Not provided'],['REGISTERED EMAIL',student.email||'As per registration'],['REGISTERED MOBILE',student.phone||'As per registration']];
+  y+=9;const cw=87, rh=13;
+  details.forEach((d,i)=>{const col=i%2,row=Math.floor(i/2),x=18+col*87,yy=y+row*rh;doc.setDrawColor(229,232,238);doc.setLineWidth(.25);doc.rect(x,yy,cw,rh);doc.setFont('helvetica','normal');doc.setFontSize(5.8);doc.setTextColor(...muted);doc.text(d[0],x+4,yy+4);doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(32,40,58);const val=doc.splitTextToSize(String(d[1]),cw-8);doc.text(val.slice(0,1),x+4,yy+9.5);});
+  y+=4*rh+8;
+  const p1='During the programme, you will work through the learning activities and practical tasks assigned to your selected domain. You are expected to complete the tasks, submit the required work through the student portal, and follow the programme instructions and professional standards.';
+  const p2='Submissions are subject to review. Internship completion certificates and other programme documents are separate from this offer letter and are issued only after the applicable programme requirements and verification have been completed.';
+  const p3='We welcome you to the Codex Solutions learning programme and wish you success in your professional development.';
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(55,64,80);
+  [p1,p2,p3].forEach((p,i)=>{const lines=doc.splitTextToSize(p,174);doc.text(lines,18,y,{lineHeightFactor:1.45});y+=lines.length*4.1+6;});
+  y=Math.max(y+7,236);
+  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text('For CODEX SKILLS & TECHNOLOGIES',18,y);
+  doc.setFont('times','italic');doc.setFontSize(22);doc.setTextColor(16,38,79);doc.text('THARUN G',18,y+15);
+  doc.setDrawColor(165,171,183);doc.setLineWidth(.3);doc.line(18,y+18,70,y+18);
+  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text('THARUN G',18,y+23);
+  doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text('Founder & CEO | Codex Solutions',18,y+27);
+  // Original Codex brand seal, not a government/MSME seal
+  const sx=165,sy=y+14;doc.setDrawColor(...navy);doc.setLineWidth(.7);doc.circle(sx,sy,14,'S');doc.setDrawColor(...gold);doc.setLineWidth(.3);doc.circle(sx,sy,11.8,'S');doc.setFont('helvetica','bold');doc.setFontSize(5.4);doc.setTextColor(...navy);doc.text('CODEX',sx,sy-2,{align:'center'});doc.text('SKILLS &',sx,sy+1,{align:'center'});doc.text('TECHNOLOGIES',sx,sy+4,{align:'center'});doc.setFontSize(4.5);doc.setTextColor(...gold);doc.text('CHENNAI • TAMIL NADU',sx,sy+7,{align:'center'});
+  doc.setDrawColor(225,228,234);doc.line(18,278,192,278);doc.setFont('helvetica','normal');doc.setFontSize(5.7);doc.setTextColor(...muted);doc.text('CODEX SOLUTIONS  •  TECHNOLOGY  •  TRAINING  •  CAREERS',105,283,{align:'center'});doc.text('UDYAM REGISTRATION: UDYAM-TN-08-0155390  |  CODEX SKILLS & TECHNOLOGIES',105,287,{align:'center'});
+  doc.save('Codex_Solutions_Offer_Letter_'+String(studentId).replace(/[^a-z0-9_-]/gi,'_')+'.pdf');toast('Professional offer letter generated. Check your Downloads folder.');
+ }catch(e){console.error('Offer letter generation failed:',e);toast('PDF generation failed. Opening printable offer letter.');try{printOfferLetterFallback()}catch(err){alert('Offer letter could not open. Please allow pop-ups and downloads.')}}
+}
+function downloadInternCertificate(){if(!isCertificateEligible()||!isPaid()){toast('Complete task and profile approvals and payment first.');return}const doc=pdfBase('INTERNSHIP CERTIFICATE','CERTIFICATE OF INTERNSHIP');if(!doc)return;doc.setTextColor(90,97,115);doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text('This certificate is awarded to',148.5,99,{align:'center'});doc.setTextColor(18,24,43);doc.setFont('times','bold');doc.setFontSize(27);doc.text(studentName,148.5,116,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(70,78,97);doc.text(doc.splitTextToSize(`For undertaking the ${student?.track||'internship'} programme at Codex Solutions and demonstrating commitment to learning and professional development.`,210),148.5,132,{align:'center'});doc.setFontSize(10);doc.text('Certificate ID: '+makeCertId('INTERN'),35,177);doc.text('Issue date: '+new Date().toLocaleDateString('en-IN'),35,185);const C=CERT_CONFIG;drawFounderSignature(doc,235,178,C);doc.setDrawColor(40,50,75);doc.setLineWidth(.3);doc.line(205,178.5,265,178.5);let ty=184;if(C.founderName){doc.setFont('times','bold');doc.setFontSize(11);doc.setTextColor(18,24,43);doc.text(C.founderName,235,ty,{align:'center'});ty+=5}doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(11,31,68);doc.text(C.founderTitle,235,ty,{align:'center'});drawComplianceRow(doc,C,160);doc.save('Codex_Solutions_Internship_Certificate.pdf')}
+
+async function startCertificatePayment(){
+ if(!allApproved()){toast("All assigned tasks must be approved first.");return}
+ 
+ if(isPaid()){toast("Your certificate payment is already confirmed.");return}
+ toast("Connecting to secure payment checkout...");
+ try{
+   const orderResponse=await fetch('/api/payments/create-certificate-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({studentName,certificateId:makeCertId('CERT'),purpose:'internship_certificate'})});
+   if(!orderResponse.ok)throw new Error('Payment service is not configured');
+   const order=await orderResponse.json();
+   if(!window.Razorpay||!order.key||!order.order_id)throw new Error('Razorpay checkout configuration is incomplete');
+   const checkout=new Razorpay({key:order.key,amount:order.amount,currency:order.currency||'INR',name:'Codex Solutions',description:'Internship Certificate Processing',order_id:order.order_id,prefill:order.prefill||{},theme:{color:'#a51d58'},handler:async function(response){
+     const verify=await fetch('/api/payments/verify-certificate-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...response,certificateId:makeCertId('CERT')})});
+     const result=await verify.json();if(!verify.ok||!result.verified)throw new Error('Payment verification failed');
+     localStorage.setItem('codexCertificatePaid','yes');render();toast('Payment verified. Your certificates are ready.');downloadInternCertificate();downloadCertificate();
+   }});checkout.open();
+ }catch(err){toast('Payment gateway setup is required. Configure the secure server payment endpoints and Razorpay keys.');console.error(err)}
+}
+// ---- Certificate configuration ----
+// Edit these values. Empty values are simply not printed.
+const CERT_CONFIG = {
+  founderName: "THARUN G",                 // e.g. "G. Tharun" - printed under the signature
+  founderTitle: "Founder & CEO",
+  signatureImage: "",              // optional PNG data URL of the real hand signature; if empty, the designed vector signature is drawn
+  metaTechProvider: false,          // shows the "Meta Tech Provider" badge. Keep true ONLY if Codex is officially onboarded by Meta
+  msme: {
+    udyamNumber: "UDYAM-TN-08-0155390",
+    enterpriseType: "Micro",
+    majorActivity: "Services",
+    enterpriseName: "CODEX SKILLS & TECHNOLOGIES",
+    registeredOn: "03/12/2026"
+  }
+};
+
+// Vector founder signature (relative bezier segments, mm). Drawn twice with a tiny offset for a pen-ink look.
+const SIG_SEGMENTS=[[-3,-9,3,-15,7,-11],[3,3,-2,8,-6,6],[-4,-2,-1,-9,4,-10],[6,-1,8,4,10,2],[2,-1,2,-6,5,-8],[2,-1,3,3,2,6],[-1,3,-1,5,3,3],[3,-2,5,-8,8,-7],[3,1,0,7,4,6],[4,-1,6,-5,9,-5],[3,0,3,4,6,3],[4,-1,7,-2,12,-3]];
+function drawFounderSignature(doc,cx,baseY,cfg){
+  const sig=getAsset("signature")||cfg.signatureImage;if(sig){try{doc.addImage(sig,imgFmt(sig),cx-30,baseY-17,60,15);return}catch(e){}}doc.setFont("times","bolditalic");doc.setFontSize(22);doc.setTextColor(16,38,94);doc.text(cfg.founderName||"",cx,baseY-2,{align:"center"});return;
+  const ox=cx-22,oy=baseY-3;
+  doc.setDrawColor(16,38,94);
+  [[0,0,.55],[.18,.12,.3]].forEach(([dx,dy,w])=>{doc.setLineWidth(w);doc.lines(SIG_SEGMENTS,ox+dx,oy+dy,[0.95,0.95],"S",false)});
+  doc.setLineWidth(.35);doc.lines([[10,-1.2,24,-1.4,36,-2.6]],ox-2,oy+4.2,[1,1],"S",false); // underline swoosh
+}
+function drawSeal(doc,x,y,navy,gold){
+  doc.setFillColor(...gold);
+  for(let i=0;i<24;i++){const a=i*Math.PI/12,b=a+Math.PI/24;doc.triangle(x+Math.cos(a)*13.5,y+Math.sin(a)*13.5,x+Math.cos(b)*10.5,y+Math.sin(b)*10.5,x+Math.cos(a+Math.PI/12)*13.5,y+Math.sin(a+Math.PI/12)*13.5,"F")}
+  doc.circle(x,y,11,"F");doc.setFillColor(...navy);doc.circle(x,y,9.6,"F");
+  doc.setDrawColor(...gold);doc.setLineWidth(.4);doc.circle(x,y,8,"S");
+  doc.setTextColor(...gold);doc.setFont("times","bold");doc.setFontSize(15);doc.text("C",x,y+2.4,{align:"center"});
+  doc.setFontSize(3.6);doc.setFont("helvetica","bold");doc.text("CODEX VERIFIED",x,y+6.2,{align:"center"});
+}
+function drawCredentialBadges(doc,cx,y,navy,gold,muted,cfg){
+  const m=cfg.msme,items=[];
+  items.push({t1:"MSME",t2:"UDYAM REGISTERED",t3:m.udyamNumber});
+  if(cfg.metaTechProvider)items.push({t1:"META",t2:"TECH PROVIDER",t3:"Business Messaging Partner"});
+  const w=50,gap=6,total=items.length*w+(items.length-1)*gap;let x=cx-total/2;
+  items.forEach(it=>{
+    doc.setFillColor(...navy);doc.roundedRect(x,y,w,22,2.5,2.5,"F");
+    doc.setDrawColor(...gold);doc.setLineWidth(.4);doc.roundedRect(x+1.2,y+1.2,w-2.4,19.6,1.8,1.8,"S");
+    doc.setTextColor(...gold);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(it.t1,x+w/2,y+8.5,{align:"center"});
+    doc.setTextColor(255,255,255);doc.setFontSize(6.2);doc.text(it.t2,x+w/2,y+13,{align:"center"});
+    doc.setFont("helvetica","normal");doc.setFontSize(5.4);doc.setTextColor(200,210,230);doc.text(it.t3,x+w/2,y+17.2,{align:"center"});
+    x+=w+gap;
+  });
+}
+
+function downloadCertificate(){
+ if(!isCertificateEligible()||!isPaid()){toast("Complete task and profile approvals and certificate payment first.");return}
+ if(!window.jspdf){toast("PDF service is unavailable. Check your internet connection.");return}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+ const W=297,H=210,cx=W/2;
+ const NAVY=[11,31,68],GOLD=[184,138,66],INK=[18,24,43],MUTED=[90,97,115],PALE=[238,243,251],CREAM=[253,251,246];
+ const cfg=CERT_CONFIG,m=cfg.msme;
+ const issued=new Date().toLocaleDateString("en-GB");
+ const certId=makeCertId("CERT");
+
+ // Background, guilloche-style concentric rings and watermark
+ doc.setFillColor(...CREAM);doc.rect(0,0,W,H,"F");
+ doc.setDrawColor(226,214,190);doc.setLineWidth(.15);
+ for(let r=8;r<=70;r+=4){doc.circle(0,0,r,"S");doc.circle(W,H,r,"S")}
+ doc.setDrawColor(222,230,244);for(let r=6;r<=40;r+=4){doc.circle(W,0,r,"S");doc.circle(0,H,r,"S")}
+ try{doc.setGState(new doc.GState({opacity:0.05}));doc.setFont("times","bold");doc.setFontSize(96);doc.setTextColor(...NAVY);doc.text("CODEX",cx,128,{align:"center"});doc.setGState(new doc.GState({opacity:1}))}catch(e){}
+
+ // Triple frame + corner diamonds
+ doc.setDrawColor(...NAVY);doc.setLineWidth(2.2);doc.rect(6,6,W-12,H-12);
+ doc.setDrawColor(...GOLD);doc.setLineWidth(.9);doc.rect(10,10,W-20,H-20);
+ doc.setDrawColor(...NAVY);doc.setLineWidth(.2);doc.rect(13,13,W-26,H-26);
+ doc.setFillColor(...GOLD);[[13,13],[W-13,13],[13,H-13],[W-13,H-13]].forEach(([x,y])=>{doc.triangle(x-3,y,x,y-3,x+3,y,"F");doc.triangle(x-3,y,x,y+3,x+3,y,"F")});
+ // Left and right gold ribbon accents
+ doc.setFillColor(...NAVY);doc.rect(6,70,3,70,"F");doc.rect(W-9,70,3,70,"F");
+
+ // Header
+ doc.setTextColor(...NAVY);doc.setFont("times","bold");doc.setFontSize(23);doc.text("CODEX SOLUTIONS",cx,27,{align:"center"});
+ doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(...GOLD);doc.text("TECHNOLOGY  |  TRAINING  |  CAREERS",cx,34,{align:"center"});
+ doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(...MUTED);
+ doc.text(m.enterpriseName+"  -  MSME Udyam Registered"+(cfg.metaTechProvider?"  -  Meta Tech Provider":""),cx,39.5,{align:"center"});
+
+ // Title
+ doc.setTextColor(...NAVY);doc.setFont("times","bold");doc.setFontSize(32);doc.text("CERTIFICATE",cx,60,{align:"center"});
+ doc.setTextColor(...GOLD);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("OF INTERNSHIP COMPLETION",cx,67.5,{align:"center"});
+ doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.line(cx-50,72,cx-6,72);doc.line(cx+6,72,cx+50,72);doc.setFillColor(...GOLD);doc.triangle(cx-3,72,cx,69.5,cx+3,72,"F");doc.triangle(cx-3,72,cx,74.5,cx+3,72,"F");
+
+ // Recipient
+ doc.setTextColor(...MUTED);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text("This certificate is proudly presented to",cx,83,{align:"center"});
+ doc.setTextColor(...INK);doc.setFont("times","bolditalic");doc.setFontSize(29);doc.text(studentName,cx,99,{align:"center"});
+ doc.setDrawColor(...GOLD);doc.setLineWidth(.5);doc.line(78,104,W-78,104);
+
+ // Body
+ const track=student?.track||"internship";
+ doc.setTextColor(...MUTED);doc.setFont("helvetica","normal");doc.setFontSize(10.5);
+ doc.text(doc.splitTextToSize("for successfully completing the "+track+" programme at Codex Solutions, having completed all assigned tasks and met the programme completion criteria.",200),cx,112,{align:"center"});
+
+ // Details row
+ const cols=[[70,"DOMAIN",track],[cx,"COMPLETION DATE",issued],[W-70,"PROGRAMME",student?.college?("Learner, "+student.college):"Learner"]];
+ cols.forEach(([x,label,val])=>{doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(...GOLD);doc.text(label,x,127,{align:"center"});doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(...NAVY);doc.text(doc.splitTextToSize(String(val),70),x,133,{align:"center"})});
+
+ // MSME registration band
+ doc.setFillColor(...PALE);doc.rect(40,141,W-80,15,"F");
+ doc.setTextColor(...NAVY);doc.setFont("helvetica","bold");doc.setFontSize(8);
+ doc.text("Udyam Registration No. "+m.udyamNumber+"   |   "+m.enterpriseType+" Enterprise   |   Major Activity: "+m.majorActivity,cx,147,{align:"center"});
+ doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...MUTED);
+ doc.text("Registered enterprise: "+m.enterpriseName+"   |   Udyam registered on "+m.registeredOn,cx,152,{align:"center"});
+
+ // Bottom row: verification (left), credential badges (centre), founder signature (right)
+ doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...NAVY);doc.text("Certificate ID",28,171);
+ doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUTED);doc.text(certId,28,176);
+ doc.setFont("helvetica","bold");doc.setTextColor(...NAVY);doc.text("Date of issue",28,183);doc.setFont("helvetica","normal");doc.setTextColor(...MUTED);doc.text(issued,28,188);
+ doc.setFont("helvetica","bold");doc.setTextColor(...NAVY);doc.text("Status: ",28,195);doc.setTextColor(...(isCertApproved()?[18,134,76]:[170,120,20]));doc.text(isCertApproved()?"VERIFIED":"PENDING",doc.getTextWidth("Status: ")+28,195);
+ drawComplianceRow(doc,cfg,160);
+ 
+
+ const sx=240;
+ drawFounderSignature(doc,sx,181,cfg);
+ doc.setDrawColor(40,50,75);doc.setLineWidth(.3);doc.line(sx-34,181.5,sx+34,181.5);
+ let ty=186.5;
+ if(cfg.founderName){doc.setFont("times","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text(cfg.founderName,sx,ty,{align:"center"});ty+=5}
+ doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...NAVY);doc.text(cfg.founderTitle,sx,ty,{align:"center"});
+ doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GOLD);doc.text("CODEX SOLUTIONS",sx,ty+4.5,{align:"center"});
+
+ doc.save("Codex_Solutions_Completion_Certificate.pdf");
+}
+function saveProfile(){if(!student){toast('Register first.');return}const li=document.getElementById('profileLinkedIn').value.trim(),gh=document.getElementById('profileGithub').value.trim();if(li&&!/^https:\/\/(www\.)?linkedin\.com\//i.test(li)){toast('Enter a valid LinkedIn profile URL.');return}if(gh&&!/^https:\/\/github\.com\//i.test(gh)){toast('Enter a valid GitHub profile URL.');return}student.name=document.getElementById('profileName').value.trim()||studentName;student.linkedin=li;student.github=gh;studentName=student.name;localStorage.setItem('codexStudentProfile',JSON.stringify(student));localStorage.setItem('codexProfileVerification','Pending');profileVerification='Pending';save();render();toast('Profile links submitted. Verification is pending review.');}
+async function verifyCertificatePublic(){const id=document.getElementById('verifyCertificateId').value.trim();const out=document.getElementById('publicVerifyResult');if(!id){out.textContent='Enter a certificate ID to verify.';return}out.textContent='Checking certificate record...';try{const res=await fetch('/api/certificates/verify?certificateId='+encodeURIComponent(id));if(!res.ok)throw new Error('No live verification service');const data=await res.json();out.textContent=data.valid?`Certificate ${data.status||'Verified'} — ${data.studentName||'Student'} — ${data.track||'Internship'}`:'Certificate not found or invalid.'}catch(e){const known=[makeCertId('CERT'),makeCertId('INTERN')];out.textContent=known.includes(id)&&isPaid()&&isCertApproved()?'Certificate Approved in this browser preview. Public verification requires the connected Codex verification API.':'No matching approved certificate found in this browser. Public verification requires the connected Codex verification API.'}}
+function sendSupport(){const v=document.getElementById("supportMessage").value.trim();if(!v){toast("Please enter a message.");return}document.getElementById("supportMessage").value="";toast("Your support request has been recorded.");}
+function resetDemo(){if(!confirm("Clear this browser preview data?"))return;localStorage.clear();location.reload()}
+function toggleChat(){document.getElementById('chatPanel').classList.toggle('open')}
+function sendChat(){const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;const box=document.getElementById('chatMessages');box.innerHTML+=`<div class="chat-msg user">${escapeChat(q)}</div>`;input.value='';const lower=q.toLowerCase();let answer='I can help with internship tasks, submission reviews, certificate eligibility and payment status. For account-specific support, submit a support request from your workspace.';if(lower.includes('offer'))answer='Your internship offer letter is generated immediately after successful student registration. Open the Offer Letter tab to download it.';else if(lower.includes('certificate'))answer='Your internship and completion certificates unlock after all mandatory tasks are approved and the certificate payment is verified. The admin review centre records LinkedIn, GitHub and certificate verification status.';else if(lower.includes('payment')||lower.includes('pay'))answer='The certificate payment option becomes available after all assigned tasks show Approved. Use the secure checkout when it is configured.';else if(lower.includes('task')||lower.includes('submit'))answer='Open My Tasks, submit your completed work for review, and wait for the verification team to approve it.';else if(lower.includes('verify')||lower.includes('status'))answer='Submitted tasks show Verification Pending until reviewed. Approved tasks are marked Approved in your dashboard.';setTimeout(()=>{box.innerHTML+=`<div class="chat-msg">${answer}</div>`;box.scrollTop=box.scrollHeight},250);box.scrollTop=box.scrollHeight}
+function escapeChat(v){return v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+
+<!-- Supabase Auth + Postgres integration for Codex Solutions -->
+<script type="module">
+(async()=>{try{
+ const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.57.0');
+ const SUPABASE_URL='https://ordbvncrcxvzaazmfsxn.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_HLA5hrblcAEYEDSbEmMjCQ_cmmHxSfl';
+ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const friendly=e=>{const m=(e&&e.message)||'Unexpected authentication error';if(/already registered|already exists/i.test(m))return 'This email is already registered. Switch to Login.';if(/Invalid login credentials/i.test(m))return 'Incorrect email or password. Please check your details.';if(/Email not confirmed/i.test(m))return 'Please verify your email using the link we sent, then log in.';return m};
+ async function getProfile(user){const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).single();if(error)throw new Error(friendly(error));return {uid:user.id,id:user.id,name:data.full_name,email:user.email,phone:data.phone,college:data.college,degree:data.department,track:data.internship_domain,studentCode:data.student_code,registeredAt:data.created_at,profileVerification:'Pending'};}
+ window.codexAuth={
+  async register(data){
+   const email=String(data.email).trim().toLowerCase();
+   const {data:authData,error}=await supabase.auth.signUp({email,password:data.password,options:{data:{full_name:data.name,phone:data.phone,college:data.college,department:data.degree,internship_domain:data.track,duration:'4 Weeks'}}});
+   if(error)throw new Error(friendly(error));
+   if(!authData.user)throw new Error('Registration could not be completed. Please try again.');
+   if(!authData.session)throw new Error('Your account has been created. Please verify your email using the link sent to your inbox, then return and log in.');
+   const profile=await getProfile(authData.user);return profile;
+  },
+  async loginEmail(email,phone,password){
+   const {data,error}=await supabase.auth.signInWithPassword({email:String(email).trim().toLowerCase(),password});
+   if(error)throw new Error(friendly(error));
+   const profile=await getProfile(data.user);
+   const norm=v=>String(v||'').replace(/[^0-9]/g,'').slice(-10);
+   if(norm(profile.phone)!==norm(phone)){await supabase.auth.signOut();throw new Error('The mobile number does not match this registered email account.');}
+   return profile;
+  },
+  async loginGoogle(){throw new Error('Google sign-in is not enabled yet. Please use email and password.');},
+  async resetPassword(email){const {error}=await supabase.auth.resetPasswordForEmail(String(email).trim().toLowerCase(),{redirectTo:location.origin});if(error)throw new Error(friendly(error));},
+  async signOut(){const {error}=await supabase.auth.signOut();if(error)throw error;}
+ };
+ window.codexSupabase={enabled:true,url:SUPABASE_URL,client:supabase};
+ window.addEventListener('codex:data',async e=>{const {data:{user}}=await supabase.auth.getUser();if(!user)return;const d=e.detail||{};const p=d.student||{};try{await supabase.from('profiles').update({full_name:p.name||d.studentName||'',phone:p.phone||null,college:p.college||null,department:p.degree||null,internship_domain:p.track||null,updated_at:new Date().toISOString()}).eq('id',user.id);}catch(err){console.error('Supabase profile sync failed:',err)}});
+ const {data:{session}}=await supabase.auth.getSession();
+ if(session?.user){try{const profile=await getProfile(session.user);if(typeof enterStudentWorkspace==='function'&&!window.__codexAutoRestored){window.__codexAutoRestored=true;enterStudentWorkspace(profile)}}catch(e){console.warn('Saved session profile could not be loaded:',e.message)}}
+}catch(e){window.codexInitError=e;console.error('Supabase initialization failed:',e)}})();
+</script>
+
+</body>
+</html>
