@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Solutions · Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<style>
+:root{--navy:#10182d;--ink:#172033;--muted:#788196;--line:#e8ebf2;--bg:#f5f6fa;--pink:#d95c99;--gold:#d5ad69;--green:#16845b;--red:#c64c5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 10%,#f5d9e8 0,transparent 32%),linear-gradient(135deg,#10182d,#202c49)}
+.login-card{width:min(440px,100%);background:white;border-radius:22px;padding:30px;box-shadow:0 22px 70px #0003}.brand{font-weight:850;letter-spacing:1.5px}.brand span{color:var(--pink)}.login-card h1{margin:24px 0 5px;font-size:27px}.muted{color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin:15px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #d95c9920}.btn{border:0;border-radius:10px;background:var(--navy);color:white;padding:11px 16px;font-weight:700}.btn.pink{background:var(--pink)}.btn.light{background:#f0f2f7;color:var(--ink)}.btn.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.login-card .btn{width:100%;margin-top:18px}.error{color:var(--red);font-size:13px;margin-top:12px}.text-btn{border:0;background:transparent;color:#b43b79;font-weight:700;padding:10px 0 0;text-decoration:underline}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.sidebar .brand{font-size:16px;padding:0 10px 28px}.sidebar small{display:block;color:#aeb7cb;font-size:9px;letter-spacing:2px;margin-top:4px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#cbd2e1;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#ffffff16;color:white}.sidebar-foot{margin-top:auto;color:#aeb7cb;font-size:12px;padding:12px}
+.main{margin-left:245px;padding:28px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.topbar h1{margin:0;font-size:26px}.top-actions{display:flex;gap:10px;align-items:center}.pill{border-radius:999px;padding:6px 10px;background:#e8f7f0;color:var(--green);font-size:12px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:29px;margin-top:5px}.panel{margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters input,.filters select{width:auto;min-width:170px;padding:9px 11px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800}td strong{font-size:13px}.sub{display:block;color:var(--muted);font-size:11px}.status{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;background:#f0f2f6;color:#596276}.status.approved,.status.verified{background:#e6f6ef;color:var(--green)}.status.pending,.status.submitted,.status.under_review{background:#fff5df;color:#96620c}.status.rejected,.status.failed{background:#fff0f1;color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:7px 9px;font-size:11px}.empty{padding:30px;text-align:center;color:var(--muted)}.notice{border:1px solid #f0dcae;background:#fff9e9;color:#805b16;border-radius:11px;padding:12px;font-size:13px;margin-bottom:16px}
+.mobile-menu{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#111a2d;color:white;padding:13px 17px;border-radius:11px;box-shadow:0 8px 30px #0003;z-index:20;max-width:min(440px,90vw)}
+.modal-back{position:fixed;inset:0;background:#10182d88;display:grid;place-items:center;padding:18px;z-index:15}.modal{background:white;border-radius:17px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+@media(max-width:950px){.sidebar{width:210px}.main{margin-left:210px;padding:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{position:static;width:auto;height:auto;padding:12px 14px}.sidebar .brand{padding:4px 4px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidebar-foot{display:none}.main{margin:0;padding:16px}.topbar{align-items:flex-start}.topbar h1{font-size:22px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.panel{padding:14px}.filters input,.filters select{width:100%}.filters{width:100%}.top-actions{flex-wrap:wrap;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<section id="loginView" class="login-wrap">
+ <div class="login-card">
+  <div class="brand">CODEX <span>SOLUTIONS</span><small class="muted" style="display:block;font-size:10px;letter-spacing:2px;margin-top:4px">ADMINISTRATION PORTAL</small></div>
+  <h1>Admin sign in</h1><p class="muted">Sign in with your authorized Codex administrator account.</p>
+  <form id="loginForm">
+   <label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
+   <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+   <button class="btn pink" type="submit" id="loginBtn">Sign in securely</button>
+  </form>
+  <button type="button" id="forgotBtn" class="text-btn">Forgot password?</button>
+  <div id="loginError" class="error"></div>
+  <form id="resetForm" class="hidden">
+   <h2 style="font-size:20px;margin:22px 0 4px">Set a new password</h2>
+   <p class="muted" style="font-size:13px">Enter a new password for your administrator account.</p>
+   <label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+   <label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+   <button class="btn pink" type="submit" id="savePasswordBtn">Update password</button>
+  </form>
+  <p class="muted" style="font-size:11px;margin-top:20px">Access is restricted to accounts explicitly authorized by Codex. Student accounts cannot access this dashboard.</p>
+ </div>
+</section>
+<div id="appView" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand">CODEX <span style="color:#ed9cc4">SOLUTIONS</span><small>ADMIN WORKSPACE</small></div>
+  <nav class="nav">
+   <button class="active" data-page="overview">▦ Overview</button>
+   <button data-page="students">♙ Students</button>
+   <button data-page="tasks">☑ Task reviews</button>
+   <button data-page="payments">₹ Payments</button>
+   <button data-page="documents">▤ Offers & certificates</button>
+  </nav>
+  <div class="sidebar-foot">Signed in as <b id="adminEmail"></b><br><button id="logoutBtn" class="btn light" style="margin-top:12px;width:100%">Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><h1 id="pageTitle">Overview</h1><div class="muted" id="pageSubtitle">Codex Solutions administration</div></div><div class="top-actions"><span class="pill">● Secure session</span><button id="refreshBtn" class="btn light">Refresh data</button></div></header>
+  <section id="page-overview">
+   <div class="stats">
+    <div class="stat"><small>Total students</small><strong id="sStudents">—</strong></div>
+    <div class="stat"><small>Task submissions</small><strong id="sSubmissions">—</strong></div>
+    <div class="stat"><small>Pending reviews</small><strong id="sPending">—</strong></div>
+    <div class="stat"><small>Verified payments</small><strong id="sPayments">—</strong></div>
+   </div>
+   <div class="notice">Payment records are read-only in this dashboard. A payment must be verified by the payment gateway's server-side signature/webhook before it is treated as paid. Do not manually mark a payment as successful here.</div>
+   <div class="panel"><div class="panel-head"><h2>Recent task submissions</h2><button class="btn light" data-goto="tasks">View all</button></div><div id="recentTasks" class="table-wrap"></div></div>
+   <div class="panel"><div class="panel-head"><h2>Recently registered students</h2><button class="btn light" data-goto="students">View students</button></div><div id="recentStudents" class="table-wrap"></div></div>
+  </section>
+  <section id="page-students" class="hidden">
+   <div class="panel"><div class="panel-head"><h2>Student directory</h2><div class="filters"><input id="studentSearch" placeholder="Search name, email, code"><select id="trackFilter"><option value="">All tracks</option></select></div></div><div id="studentsTable" class="table-wrap"></div></div>
+  </section>
+  <section id="page-tasks" class="hidden">
+   <div class="panel"><div class="panel-head"><h2>Submission review queue</h2><div class="filters"><input id="taskSearch" placeholder="Search student or task"><select id="taskStatus"><option value="">All statuses</option><option>submitted</option><option>under_review</option><option>approved</option><option>rejected</option></select></div></div><div id="tasksTable" class="table-wrap"></div></div>
+  </section>
+  <section id="page-payments" class="hidden">
+   <div class="notice">This page displays gateway-backed payment records only. No manual payment status override is provided.</div>
+   <div class="panel"><div class="panel-head"><h2>Payment records</h2></div><div id="paymentsTable" class="table-wrap"></div></div>
+  </section>
+  <section id="page-documents" class="hidden">
+   <div class="notice">Issue documents only after confirming the student has met the programme requirements. Certificate issuance below checks approved tasks and a verified payment record before inserting a certificate record.</div>
+   <div class="panel"><div class="panel-head"><h2>Offer letters</h2></div><div id="offersTable" class="table-wrap"></div></div>
+   <div class="panel"><div class="panel-head"><h2>Certificates</h2></div><div id="certsTable" class="table-wrap"></div></div>
+  </section>
+ </main>
+</div>
+<div id="modalHost"></div><div id="toast" class="toast hidden" role="status"></div>
+<script>
+(() => {
+ const SUPABASE_URL='https://ordbvncrcxvzaazmfsxn.supabase.co';
+ const SUPABASE_KEY='sb_publishable_HLA5hrblcAEYEDSbEmMjCQ_cmmHxSfl';
+ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ let currentUser=null, recoveryMode=false, profiles=[], submissions=[], tasks=[], payments=[], offers=[], certificates=[];
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=v=>v?new Date(v).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+ const money=p=>p==null?'—':'₹'+(Number(p)/100).toFixed(2);
+ function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+ function status(s){return `<span class="status ${esc(s)}">${esc((s||'unknown').replaceAll('_',' '))}</span>`}
+ function table(headers,rows){if(!rows.length)return '<div class="empty">No records found.</div>';return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`}
+ function showLogin(msg=''){$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');$('loginError').textContent=msg}
+ function showApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('adminEmail').textContent=currentUser.email||''}
+ async function isAdmin(user){
+   // RLS-protected admin_users membership is checked after login; the database function
+   // additionally requires app_metadata.role='admin' for all privileged policies.
+   const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+   if(error)throw error;
+   return !!data && user.app_metadata?.role==='admin';
+ }
+ async function loadAll(){
+  const [p,t,s,pay,o,c]=await Promise.all([
+   db.from('profiles').select('id,student_code,full_name,phone,college,department,internship_domain,created_at').order('created_at',{ascending:false}),
+   db.from('internship_tasks').select('id,domain,title,is_active'),
+   db.from('task_submissions').select('id,task_id,student_id,repository_url,live_url,notes,submission_status,admin_feedback,submitted_at,reviewed_at').order('submitted_at',{ascending:false}),
+   db.from('payments').select('id,student_id,amount_paise,currency,provider,provider_order_id,provider_payment_id,payment_status,verified_at,created_at').order('created_at',{ascending:false}),
+   db.from('offer_letters').select('id,student_id,letter_number,issue_date,start_date,end_date,domain,duration,created_at').order('created_at',{ascending:false}),
+   db.from('certificates').select('id,student_id,certificate_number,domain,issue_date,verification_token,file_path,created_at').order('created_at',{ascending:false})
+  ]);
+  for(const x of [p,t,s,pay,o,c])if(x.error)throw x.error;
+  profiles=p.data||[];tasks=t.data||[];submissions=s.data||[];payments=pay.data||[];offers=o.data||[];certificates=c.data||[];
+  renderAll();
+ }
+ function student(id){return profiles.find(p=>p.id===id)||{}}
+ function task(id){return tasks.find(t=>t.id===id)||{}}
+ function renderAll(){
+  $('sStudents').textContent=profiles.length;$('sSubmissions').textContent=submissions.length;
+  $('sPending').textContent=submissions.filter(x=>['submitted','under_review'].includes(x.submission_status)).length;
+  $('sPayments').textContent=payments.filter(x=>x.payment_status==='verified').length;
+  const recent=submissions.slice(0,6).map(x=>{const p=student(x.student_id),t=task(x.task_id);return `<tr><td><strong>${esc(p.full_name||'Unknown student')}</strong><span class="sub">${esc(p.student_code||'')}</span></td><td>${esc(t.title||'Task')}</td><td>${status(x.submission_status)}</td><td>${date(x.submitted_at)}</td></tr>`});
+  $('recentTasks').innerHTML=table(['Student','Task','Status','Submitted'],recent);
+  $('recentStudents').innerHTML=table(['Student','Student code','Internship track','Registered'],profiles.slice(0,6).map(p=>`<tr><td><strong>${esc(p.full_name)}</strong><span class="sub">${esc(p.college||'')}</span></td><td>${esc(p.student_code)}</td><td>${esc(p.internship_domain)}</td><td>${date(p.created_at)}</td></tr>`));
+  const tracks=[...new Set(profiles.map(p=>p.internship_domain).filter(Boolean))];
+  $('trackFilter').innerHTML='<option value="">All tracks</option>'+tracks.map(x=>`<option>${esc(x)}</option>`).join('');
+  renderStudents();renderTasks();renderPayments();renderDocuments();
+ }
+ function renderStudents(){
+  const q=($('studentSearch').value||'').toLowerCase(),track=$('trackFilter').value;
+  const rows=profiles.filter(p=>(!track||p.internship_domain===track)&&[p.full_name,p.student_code,p.college,p.internship_domain].some(v=>String(v||'').toLowerCase().includes(q))).map(p=>`<tr><td><strong>${esc(p.full_name)}</strong><span class="sub">${esc(p.college||'')}</span></td><td>${esc(p.student_code)}</td><td>${esc(p.phone||'—')}</td><td>${esc(p.internship_domain||'—')}</td><td>${date(p.created_at)}</td><td><div class="actions"><button class="btn light" data-offer="${p.id}" ${offers.some(o=>o.student_id===p.id)?'disabled':''}>Issue offer</button><button class="btn pink" data-issue-cert="${p.id}" ${certificates.some(c=>c.student_id===p.id)?'disabled':''}>Issue certificate</button></div></td></tr>`);
+  $('studentsTable').innerHTML=table(['Student','Code','Phone','Track','Registered','Documents'],rows);
+ }
+ function renderTasks(){
+  const q=($('taskSearch').value||'').toLowerCase(),st=$('taskStatus').value;
+  const rows=submissions.filter(x=>{const p=student(x.student_id),t=task(x.task_id);return (!st||x.submission_status===st)&&[p.full_name,p.student_code,t.title].some(v=>String(v||'').toLowerCase().includes(q))}).map(x=>{const p=student(x.student_id),t=task(x.task_id);return `<tr><td><strong>${esc(p.full_name||'Unknown')}</strong><span class="sub">${esc(p.student_code||'')}</span></td><td>${esc(t.title||'Task')}<span class="sub">${esc(t.domain||'')}</span></td><td>${status(x.submission_status)}</td><td>${date(x.submitted_at)}</td><td><div class="actions"><button class="btn light" data-review="${x.id}">Review</button></div></td></tr>`});
+  $('tasksTable').innerHTML=table(['Student','Task','Status','Submitted','Action'],rows);
+ }
+ function renderPayments(){
+  $('paymentsTable').innerHTML=table(['Student','Amount','Provider','Payment ID','Status','Verified'],payments.map(x=>`<tr><td>${esc(student(x.student_id).full_name||'Unknown')}</td><td>${esc(x.currency||'INR')} ${money(x.amount_paise)}</td><td>${esc(x.provider||'—')}</td><td>${esc(x.provider_payment_id||x.provider_order_id||'—')}</td><td>${status(x.payment_status)}</td><td>${date(x.verified_at)}</td></tr>`));
+ }
+ function renderDocuments(){
+  $('offersTable').innerHTML=table(['Student','Letter number','Domain','Issue date'],offers.map(x=>`<tr><td>${esc(student(x.student_id).full_name||'Unknown')}</td><td>${esc(x.letter_number)}</td><td>${esc(x.domain)}</td><td>${date(x.issue_date)}</td></tr>`));
+  const certRows=certificates.map(x=>`<tr><td>${esc(student(x.student_id).full_name||'Unknown')}</td><td>${esc(x.certificate_number)}</td><td>${esc(x.domain)}</td><td>${date(x.issue_date)}</td><td><button class="btn light" data-cert="${x.id}">View verification token</button></td></tr>`);
+  $('certsTable').innerHTML=table(['Student','Certificate number','Domain','Issue date','Verification'],certRows);
+ }
+ function page(name){
+  document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));
+  $('page-'+name).classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));
+  const titles={overview:['Overview','Codex Solutions administration'],students:['Students','Student accounts and internship tracks'],tasks:['Task reviews','Review submitted internship work'],payments:['Payments','Gateway-backed payment records'],documents:['Offers & certificates','Document issuance and verification']};
+  $('pageTitle').textContent=titles[name][0];$('pageSubtitle').textContent=titles[name][1];
+ }
+ function reviewModal(id){
+  const x=submissions.find(a=>a.id===id);if(!x)return;const p=student(x.student_id),t=task(x.task_id);
+  $('modalHost').innerHTML=`<div class="modal-back"><div class="modal"><h2>Review submission</h2><p><b>${esc(p.full_name)}</b> · ${esc(t.title)}</p><p class="muted">Repository: ${x.repository_url?`<a href="${esc(x.repository_url)}" target="_blank" rel="noopener">Open GitHub submission</a>`:'Not provided'}<br>Live demo: ${x.live_url?`<a href="${esc(x.live_url)}" target="_blank" rel="noopener">Open live URL</a>`:'Not provided'}</p><p>${esc(x.notes||'No student notes')}</p><label for="feedback">Review feedback</label><textarea id="feedback" rows="4">${esc(x.admin_feedback||'')}</textarea><div class="modal-actions"><button class="btn light" id="closeModal">Cancel</button><button class="btn danger" data-setstatus="rejected" data-id="${id}">Reject</button><button class="btn pink" data-setstatus="approved" data-id="${id}">Approve</button></div></div></div>`;
+ }
+ async function setSubmission(id,newStatus){
+  const feedback=$('feedback')?.value?.trim()||null;
+  const {error}=await db.from('task_submissions').update({submission_status:newStatus,admin_feedback:feedback,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq('id',id);
+  if(error)throw error;
+  const x=submissions.find(a=>a.id===id);
+  if(x){const {error:nerr}=await db.from('notifications').insert({user_id:x.student_id,title:`Task ${newStatus}`,message:`Your task review status has been updated to ${newStatus}. ${feedback||''}`});if(nerr)console.warn('Notification insert failed',nerr.message)}
+  $('modalHost').innerHTML='';toast('Submission updated.');await loadAll();
+ }
+ async function issueOffer(id){
+  if(offers.some(o=>o.student_id===id)){toast('An offer letter already exists for this student.');return}
+  const p=student(id);if(!p.id)return;
+  const {error}=await db.from('offer_letters').insert({student_id:id,domain:p.internship_domain||'Internship',duration:'4 Weeks'});
+  if(error)throw error;toast('Offer letter record created.');await loadAll();
+ }
+ async function issueCertificate(id){
+  const p=student(id);if(!p.id)return;
+  const approved=submissions.filter(s=>s.student_id===id&&s.submission_status==='approved');
+  const assigned=tasks.filter(t=>t.is_active&&t.domain===p.internship_domain);
+  if(!assigned.length||approved.length<assigned.length){toast('Certificate blocked: not all active track tasks are approved.');return}
+  if(!payments.some(x=>x.student_id===id&&x.payment_status==='verified')){toast('Certificate blocked: no verified payment record found.');return}
+  if(certificates.some(x=>x.student_id===id)){toast('A certificate already exists for this student.');return}
+  const {error}=await db.from('certificates').insert({student_id:id,domain:p.internship_domain||'Internship'});
+  if(error)throw error;toast('Certificate record issued.');await loadAll();
+ }
+ document.addEventListener('click',async e=>{
+  const nav=e.target.closest('[data-page]');if(nav){page(nav.dataset.page);return}
+  const go=e.target.closest('[data-goto]');if(go){page(go.dataset.goto);return}
+  const rev=e.target.closest('[data-review]');if(rev){reviewModal(rev.dataset.review);return}
+  const offer=e.target.closest('[data-offer]');if(offer){try{await issueOffer(offer.dataset.offer)}catch(err){toast(err.message)}return}
+  const issueCert=e.target.closest('[data-issue-cert]');if(issueCert){try{await issueCertificate(issueCert.dataset.issueCert)}catch(err){toast(err.message)}return}
+  const set=e.target.closest('[data-setstatus]');if(set){try{await setSubmission(set.dataset.id,set.dataset.setstatus)}catch(err){toast(err.message)}return}
+  if(e.target.id==='closeModal'||e.target.classList.contains('modal-back'))$('modalHost').innerHTML='';
+  const cert=e.target.closest('[data-cert]');if(cert){const c=certificates.find(x=>x.id===cert.dataset.cert);if(c)alert(`Certificate: ${c.certificate_number}\nVerification token: ${c.verification_token}`)}
+ });
+ $('forgotBtn').addEventListener('click',async()=>{
+  const email=$('email').value.trim();
+  if(!email){$('loginError').textContent='Enter your admin email address first.';$('email').focus();return}
+  $('forgotBtn').disabled=true;$('loginError').textContent='Sending password reset email…';
+  try{
+   const redirectTo=window.location.origin+window.location.pathname;
+   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+   if(error)throw error;
+   $('loginError').textContent='If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.';
+  }catch(err){$('loginError').textContent=err.message||'Could not send reset email.'}
+  finally{$('forgotBtn').disabled=false}
+ });
+ $('resetForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const password=$('newPassword').value, confirm=$('confirmPassword').value;
+  if(password.length<8){$('loginError').textContent='Use at least 8 characters.';return}
+  if(password!==confirm){$('loginError').textContent='The passwords do not match.';return}
+  $('savePasswordBtn').disabled=true;$('savePasswordBtn').textContent='Updating…';
+  try{
+   const {data,error}=await db.auth.updateUser({password});
+   if(error)throw error;
+   recoveryMode=false;$('resetForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('forgotBtn').classList.remove('hidden');
+   $('loginError').textContent='Password updated. You can now sign in with your new password.';
+   $('password').value='';$('newPassword').value='';$('confirmPassword').value='';
+   if(data.user)currentUser=data.user;
+  }catch(err){$('loginError').textContent=err.message||'Could not update password.'}
+  finally{$('savePasswordBtn').disabled=false;$('savePasswordBtn').textContent='Update password'}
+ });
+ db.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   recoveryMode=true;showLogin();$('loginForm').classList.add('hidden');$('forgotBtn').classList.add('hidden');$('resetForm').classList.remove('hidden');
+   $('loginError').textContent='Password reset link verified. Choose a new password below.';
+  }
+ });
+ $('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginBtn').disabled=true;$('loginBtn').textContent='Signing in…';$('loginError').textContent='';
+  try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;
+   currentUser=data.user;if(!await isAdmin(currentUser)){await db.auth.signOut();currentUser=null;throw new Error('This account is not authorized as a Codex administrator.')}
+   showApp();await loadAll();
+  }catch(err){showLogin(err.message||'Unable to sign in.')}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Sign in securely'}
+ });
+ $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;showLogin()});
+ $('refreshBtn').addEventListener('click',async()=>{try{await loadAll();toast('Dashboard refreshed.')}catch(e){toast(e.message)}});
+ $('studentSearch').addEventListener('input',renderStudents);$('trackFilter').addEventListener('change',renderStudents);$('taskSearch').addEventListener('input',renderTasks);$('taskStatus').addEventListener('change',renderTasks);
+ db.auth.getSession().then(async({data})=>{if(window.location.hash.includes('type=recovery')){recoveryMode=true;showLogin();$('loginForm').classList.add('hidden');$('forgotBtn').classList.add('hidden');$('resetForm').classList.remove('hidden');$('loginError').textContent='Choose a new password below.';return}if(!data.session)return;try{currentUser=data.session.user;if(await isAdmin(currentUser)){showApp();await loadAll()}else{await db.auth.signOut()}}catch(e){showLogin(e.message)}});
+ })();
+</script>
+</body>
+</html>
